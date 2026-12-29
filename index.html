@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="canonical" href="https://www.aronhalil.com" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="canonical" href="https://aronhalil.com/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070e'/%3E%3Cpolygon points='32,10 54,32 32,54 10,32' fill='none' stroke='%2338bdf8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2338bdf8'/%3E%3C/svg%3E" />
   <meta name="description" content="Aron Halil is an award-winning, published creative technologist creating immersive XR experiences, products and stories." />
   <meta name="author" content="Aron Halil" />
   <meta name="theme-color" content="#05070e" />
   <meta name="color-scheme" content="dark" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.aronhalil.com" />
+  <meta property="og:url" content="https://aronhalil.com/" />
   <meta property="og:site_name" content="Aron Halil" />
   <meta property="og:title" content="Aron Halil | Creative Technologist" />
   <meta property="og:description" content="Award-winning, published creative technologist creating immersive XR experiences, products and stories." />
@@ -1775,8 +1775,67 @@
     }
 
     /* =========================================================================
-       RESPONSIVE BREAKPOINTS
+       RESPONSIVE BREAKPOINTS & DYNAMIC VIEWPORT / DEVICE ADAPTATION
        ========================================================================= */
+    @supports (height: 100dvh) {
+      body {
+        min-height: 100dvh;
+      }
+
+      #ch-hero {
+        height: 118dvh;
+      }
+
+      .hero-sticky {
+        height: 100dvh;
+      }
+
+      .chapter-section {
+        min-height: 132dvh;
+      }
+
+      .chapter-sticky {
+        min-height: 100dvh;
+      }
+
+      .embed-video-shell {
+        width: min(1120px, 100%, calc((100dvh - 150px) * 16 / 9));
+      }
+    }
+
+    #pill-nav-wrap {
+      top: calc(18px + env(safe-area-inset-top, 0px));
+    }
+
+    #hamburger-btn {
+      top: calc(18px + env(safe-area-inset-top, 0px));
+      right: calc(22px + env(safe-area-inset-right, 0px));
+    }
+
+    #menu-header {
+      top: calc(22px + env(safe-area-inset-top, 0px));
+      width: min(560px, calc(100vw - 148px));
+    }
+
+    #telemetry-hud {
+      left: calc(20px + env(safe-area-inset-left, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #hint-bar {
+      right: calc(20px + env(safe-area-inset-right, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+
+    #showcase-overlay {
+      padding-top: calc(clamp(24px, 4.5vw, 68px) + env(safe-area-inset-top, 0px));
+      padding-bottom: calc(clamp(24px, 4.5vw, 68px) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .embed-topbar {
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+
     @media (max-width: 1024px) {
       .showcase-grid[data-cols="3"] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1799,7 +1858,7 @@
       }
 
       #pill-nav-wrap {
-        left: 18px;
+        left: calc(18px + env(safe-area-inset-left, 0px));
         transform: translate3d(0, 0, 0);
       }
 
@@ -1812,14 +1871,14 @@
       }
 
       .chapter-section {
-        padding: 0 20px;
+        padding: 0 28px 0 20px;
       }
 
       .chapter-section[data-align="right"] .chapter-sticky,
       .chapter-section[data-align="left"] .chapter-sticky {
         justify-content: center;
         align-items: flex-end;
-        padding-bottom: 72px;
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
       }
 
       .chapter-panel {
@@ -1827,7 +1886,7 @@
       }
 
       #waypoint-rail {
-        right: 10px;
+        right: calc(10px + env(safe-area-inset-right, 0px));
       }
 
       #hint-bar {
@@ -1848,11 +1907,17 @@
       #hamburger-btn {
         width: 44px;
         padding: 0;
+        right: calc(14px + env(safe-area-inset-right, 0px));
+      }
+
+      #menu-header {
+        top: calc(70px + env(safe-area-inset-top, 0px));
+        width: min(440px, calc(100vw - 32px));
       }
 
       #telemetry-hud {
-        left: 14px;
-        bottom: 14px;
+        left: calc(14px + env(safe-area-inset-left, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
         gap: 6px;
       }
 
@@ -1867,9 +1932,15 @@
         border-radius: 20px;
       }
 
+      .portal-jump-btn {
+        min-width: 0;
+        flex: 1 1 150px;
+        padding: 12px 14px;
+      }
+
       .embed-topbar {
         gap: 8px;
-        padding: 10px 12px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
       }
 
       .embed-back-btn {
@@ -1892,6 +1963,82 @@
         width: 36px;
         height: 36px;
         font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #waypoint-rail {
+        display: none;
+      }
+
+      .chapter-section {
+        padding: 0 14px;
+      }
+
+      .hero-sticky {
+        padding: calc(74px + env(safe-area-inset-top, 0px)) 16px calc(62px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .hero-actions {
+        gap: 8px;
+      }
+
+      .spatial-cta {
+        padding: 10px 15px;
+        font-size: 10.5px;
+      }
+
+      .outro-card {
+        padding: 28px 18px;
+      }
+    }
+
+    @media (max-height: 560px) {
+      .hero-sticky {
+        padding: calc(64px + env(safe-area-inset-top, 0px)) 20px calc(52px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .hero-title {
+        margin-top: 4px;
+        font-size: clamp(1.85rem, 4.6vw, 3.1rem);
+      }
+
+      .hero-bottom-copy {
+        gap: 8px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.85rem;
+      }
+
+      .scroll-cue {
+        display: none;
+      }
+
+      .chapter-sticky {
+        padding: 66px 0 58px;
+      }
+
+      .chapter-panel {
+        padding: 16px 20px;
+      }
+
+      #menu-header {
+        top: calc(14px + env(safe-area-inset-top, 0px));
+      }
+
+      .menu-header-sub {
+        display: none;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #exhibit-tooltip {
+        display: none !important;
+      }
+
+      .showcase-card:hover .showcase-image {
+        transform: none;
       }
     }
 
@@ -4062,21 +4209,36 @@
       }
     });
 
+    function getResponsiveBaseFov(aspect) {
+      if (aspect >= 0.92) return 45;
+      // Gently widen vertical FOV on narrow portrait phones so 3D deck cards and exhibits never clip horizontally
+      return THREE.MathUtils.clamp(45 + (0.92 - aspect) * 28, 45, 58);
+    }
+
     function handleViewportResize() {
       const { width, height } = getViewportSize();
-      camera.aspect = width / height;
+      const safeHeight = Math.max(height, 1);
+      const aspect = width / safeHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      camera.aspect = aspect;
+      camera.fov = getResponsiveBaseFov(aspect);
       camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-      starUniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, safeHeight);
+      starUniforms.uPixelRatio.value = dpr;
       updateMenuDeckLayout();
       updatePillActiveIndicator(activeChapterIndex);
       computeScrollMetrics();
     }
 
     window.addEventListener('resize', handleViewportResize);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(handleViewportResize, 120);
+    });
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', handleViewportResize);
     }
+    handleViewportResize();
 
     let isPageHidden = document.hidden;
     document.addEventListener('visibilitychange', () => {
@@ -4121,7 +4283,8 @@
       // 1. SPATIAL CAMERA FLIGHT ALONG THE 3D Z-CORRIDOR
       // -----------------------------------------------------------------------
       const { width, height } = getViewportSize();
-      const isMobile = width / height < 0.92;
+      const aspect = width / Math.max(height, 1);
+      const isMobile = aspect < 0.92;
       const inHero = smoothCorridorCamZ > 1.5;
 
       const camBaseX = (inHero ? Math.sin(orbitYaw) * 2.5 : 0) + smoothedPointer.x * (menuOpen ? 0.22 : 0.34);
@@ -4146,7 +4309,7 @@
       const targetRoll = menuOpen || reducedMotion ? 0 : -smoothedPointer.x * 0.015 * (0.4 + scrollVelocity);
       camera.rotation.z = THREE.MathUtils.lerp(camera.rotation.z, targetRoll, 0.08);
 
-      const targetFov = 45 + totalWarp * 7.2;
+      const targetFov = getResponsiveBaseFov(aspect) + totalWarp * 7.2;
       if (Math.abs(camera.fov - targetFov) > 0.05) {
         camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, 0.12);
         camera.updateProjectionMatrix();
@@ -4497,6 +4660,69 @@
     }
 
     renderer.setAnimationLoop(animate);
+  </script>
+
+  <!-- Firebase & Google Analytics (auto-loads live config from Firebase Hosting /__/firebase/init.json) -->
+  <script type="module">
+    const FALLBACK_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC8lBGUFcWUwDz5yWOgj50_5-4C0Xcze1o",
+      authDomain: "mystical-nova-nklwk.firebaseapp.com",
+      projectId: "mystical-nova-nklwk",
+      storageBucket: "mystical-nova-nklwk.firebasestorage.app",
+      messagingSenderId: "186641167180",
+      appId: "1:186641167180:web:14992c72f5daf6604955e9",
+      measurementId: "G-LE7D808RVH"
+    };
+
+    (async () => {
+      try {
+        let firebaseConfig = { ...FALLBACK_FIREBASE_CONFIG };
+        try {
+          const res = await fetch('/__/firebase/init.json', { cache: 'no-store' });
+          if (res.ok) {
+            const hostedConfig = await res.json();
+            if (hostedConfig && hostedConfig.projectId) {
+              firebaseConfig = { ...firebaseConfig, ...hostedConfig };
+            }
+          }
+        } catch (_) {
+          // Local/offline preview: use fallback config
+        }
+
+        const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+        const app = initializeApp(firebaseConfig);
+
+        if (firebaseConfig.measurementId) {
+          const { getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js');
+          if (await isSupported()) {
+            const analytics = getAnalytics(app);
+            logEvent(analytics, 'page_view', {
+              page_title: document.title,
+              page_location: window.location.href,
+              page_path: window.location.pathname
+            });
+
+            document.addEventListener('click', (event) => {
+              const target = event.target.closest('button, a');
+              if (!target) return;
+              if (target.id === 'hamburger-btn' || target.id === 'hero-open-deck') {
+                logEvent(analytics, 'toggle_3d_deck', { trigger_id: target.id });
+              } else if (target.classList.contains('chapter-open-btn')) {
+                logEvent(analytics, 'open_chapter_dossier', {
+                  label: (target.textContent || '').trim().slice(0, 64)
+                });
+              } else if (target.matches('a[href^="mailto:"], a[target="_blank"]')) {
+                logEvent(analytics, 'outbound_click', {
+                  destination: target.getAttribute('href') || ''
+                });
+              }
+            });
+          }
+        }
+      } catch (_) {
+        // Never block the 3D experience if analytics or third-party scripts are blocked
+      }
+    })();
   </script>
 </body>
 </html>
