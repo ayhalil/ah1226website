@@ -1130,9 +1130,49 @@
       text-underline-offset: 3px;
     }
 
-    #showcase-close {
+    .showcase-header-actions {
       position: sticky;
       top: 0;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-link-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.22s ease, background 0.22s ease, color 0.22s ease, transform 0.26s var(--ease-spring);
+    }
+
+    .copy-link-btn:hover {
+      border-color: var(--accent);
+      background: rgba(30, 41, 59, 0.96);
+      transform: translateY(-1px);
+    }
+
+    .copy-link-btn.copied {
+      border-color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.2);
+      color: var(--accent);
+    }
+
+    #showcase-close {
       flex: 0 0 auto;
       width: 48px;
       height: 48px;
@@ -1441,8 +1481,16 @@
       border-color: var(--accent);
     }
 
-    .showcase-card-action {
+    .showcase-card-actions {
       margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .showcase-card-action {
       align-self: flex-start;
       display: inline-flex;
       align-items: center;
@@ -1458,6 +1506,42 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       transition: background 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.26s var(--ease-spring);
+    }
+
+    .showcase-card-share-btn {
+      appearance: none;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.22s ease, color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .showcase-card-share-btn:hover,
+    .showcase-card-share-btn.copied {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), 0.14);
+      transform: translateY(-1px);
+    }
+
+    .embed-video-ratio .video-facade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
     }
 
     .showcase-card-action-icon {
@@ -1949,13 +2033,15 @@
         font-size: 10px;
       }
 
-      .embed-external-link {
+      .embed-external-link,
+      .copy-link-btn {
         height: 36px;
         padding: 0 11px;
         font-size: 10px;
       }
 
-      .embed-external-label {
+      .embed-external-label,
+      .copy-link-label {
         display: none;
       }
 
@@ -2091,7 +2177,7 @@
   <!-- Direction-Aware Floating Glass Pill Nav -->
   <header id="pill-nav-wrap">
     <nav class="pill-nav" aria-label="Primary chapters">
-      <button type="button" class="pill-nav-brand" id="nav-brand-btn">Aron Halil</button>
+      <button type="button" class="pill-nav-brand" id="nav-brand-btn" data-analytics-id="nav_brand">Aron Halil</button>
       <span class="pill-nav-divider" aria-hidden="true"></span>
       <div class="pill-nav-links" id="pill-nav-links">
         <span id="pill-active-bg" aria-hidden="true"></span>
@@ -2103,7 +2189,7 @@
   </header>
 
   <!-- Ever-Present Top-Right 3D Spatial Menu Button -->
-  <button id="hamburger-btn" type="button" aria-label="Toggle 3D Navigation Deck" aria-expanded="false">
+  <button id="hamburger-btn" type="button" aria-label="Toggle 3D Navigation Deck" aria-expanded="false" data-analytics-id="hamburger_3d_deck">
     <span class="deck-btn-label" id="deck-btn-label">3D Deck</span>
     <span class="hamburger-bars" aria-hidden="true">
       <span class="bar"></span>
@@ -2127,7 +2213,7 @@
       <span class="hud-coord-accent" id="hud-depth">Z 00.0M</span>
       <span id="hud-sector">ATRIUM</span>
     </div>
-    <button type="button" class="hud-pill" id="sound-toggle" aria-pressed="false" aria-label="Toggle spatial sound effects">
+    <button type="button" class="hud-pill" id="sound-toggle" aria-pressed="false" aria-label="Toggle spatial sound effects" data-analytics-id="sound_toggle">
       <span class="eq-bars" aria-hidden="true">
         <span class="eq-bar"></span>
         <span class="eq-bar"></span>
@@ -2154,8 +2240,8 @@
         <div class="hero-bottom-copy" id="hero-bottom-copy">
           <p class="hero-subtitle">Award-winning &amp; published XR nerd crafting immersive worlds, spatial products and open 3D web standards.</p>
           <div class="hero-actions">
-            <button type="button" class="spatial-cta spatial-cta-primary" id="hero-open-deck">Launch 3D Deck ↗</button>
-            <button type="button" class="spatial-cta spatial-cta-ghost" id="hero-start-journey">Enter Corridor ↓</button>
+            <button type="button" class="spatial-cta spatial-cta-primary" id="hero-open-deck" data-analytics-id="hero_open_deck">Launch 3D Deck ↗</button>
+            <button type="button" class="spatial-cta spatial-cta-ghost" id="hero-start-journey" data-analytics-id="hero_enter_corridor">Enter Corridor ↓</button>
           </div>
           <div class="scroll-cue" aria-hidden="true">
             <span class="scroll-cue-arrow">↓</span>
@@ -2174,9 +2260,9 @@
         <p class="outro-eyebrow">End of Corridor · SF Bay Area</p>
         <h2 class="outro-title">Where we're going, we don't need flat websites.</h2>
         <div class="outro-links">
-          <a class="spatial-cta spatial-cta-primary" href="mailto:aron@aronhalil.com">Email Aron ↗</a>
-          <a class="spatial-cta spatial-cta-ghost" href="https://www.linkedin.com/in/aron-halil/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <button type="button" class="spatial-cta spatial-cta-ghost" id="outro-return-top">Warp to Atrium ↑</button>
+          <a class="spatial-cta spatial-cta-primary" href="mailto:aron@aronhalil.com" data-analytics-id="outro_email">Email Aron ↗</a>
+          <a class="spatial-cta spatial-cta-ghost" href="https://www.linkedin.com/in/aron-halil/" target="_blank" rel="noopener noreferrer" data-analytics-id="outro_linkedin">LinkedIn ↗</a>
+          <button type="button" class="spatial-cta spatial-cta-ghost" id="outro-return-top" data-analytics-id="outro_return_top">Warp to Atrium ↑</button>
         </div>
         <p class="outro-copy">Aron Halil · Creative Technologist · Built with WebGL &amp; Custom GLSL</p>
       </div>
@@ -2192,7 +2278,13 @@
           <h2 class="showcase-title" id="showcase-title"></h2>
           <p class="showcase-intro" id="showcase-intro"></p>
         </div>
-        <button id="showcase-close" type="button" aria-label="Close showcase">×</button>
+        <div class="showcase-header-actions">
+          <button id="showcase-copy-link" class="copy-link-btn" type="button" aria-label="Copy direct link to this section" data-analytics-id="showcase_copy_link">
+            <span aria-hidden="true">🔗</span>
+            <span class="copy-link-label">Copy Link</span>
+          </button>
+          <button id="showcase-close" type="button" aria-label="Close showcase" data-analytics-id="showcase_close">×</button>
+        </div>
       </header>
       <div class="showcase-grid" id="showcase-grid"></div>
       <nav class="showcase-portal-nav" id="showcase-portal-nav" aria-label="Chapter switcher"></nav>
@@ -2204,7 +2296,7 @@
   <section id="embed-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="embed-title">
     <header class="embed-topbar">
       <div class="embed-topbar-left">
-        <button id="embed-back" class="embed-back-btn" type="button" aria-label="Return to dossier">
+        <button id="embed-back" class="embed-back-btn" type="button" aria-label="Return to dossier" data-analytics-id="embed_back">
           <span aria-hidden="true">←</span>
           <span id="embed-back-label">Back to Dossier</span>
         </button>
@@ -2214,11 +2306,15 @@
         </div>
       </div>
       <div class="embed-topbar-actions">
-        <a id="embed-external" class="embed-external-link" href="#" target="_blank" rel="noopener noreferrer">
+        <button id="embed-copy-link" class="copy-link-btn" type="button" aria-label="Copy direct link to this content" data-analytics-id="embed_copy_link">
+          <span aria-hidden="true">🔗</span>
+          <span class="copy-link-label">Copy Link</span>
+        </button>
+        <a id="embed-external" class="embed-external-link" href="#" target="_blank" rel="noopener noreferrer" data-analytics-id="embed_open_original">
           <span class="embed-external-label">Open Original</span>
           <span aria-hidden="true">↗</span>
         </a>
-        <button id="embed-close" type="button" aria-label="Close embedded viewer">×</button>
+        <button id="embed-close" type="button" aria-label="Close embedded viewer" data-analytics-id="embed_close">×</button>
       </div>
     </header>
     <div class="embed-stage" id="embed-stage">
@@ -2249,8 +2345,8 @@
           title: 'About the nerd', subtitle: 'Managing live events for Prince Ƭ̵̬̊\u2002taught me how to execute ambitious creative visions with minimal direction.',
           description: 'Since joining DAQRI (acquired by Snap Inc.) in 2013, I have applied my skills in navigating complex variables to build XR & AI product ecosystems at scale. Today, my work remains driven by a passion for connecting people at the intersection of art and technology.',
           images: [
-            { src: 'https://static.wixstatic.com/media/d1e517_376a9f9a2513447fbed09f172d350a6d~mv2.gif?auto=format&fit=crop&w=1400&q=85', alt: 'My Approach', title: 'My Approach', subtitle: 'Thoughtful by design', description: 'Inclusive prioritization. I bring people together, gather requirements, prioritize competing interests and realize the art of the possible by defining clear objectives and success metrics. Expert at harmonizing the creative, production, business and technical needs of executive leadership teams. Skilled in building and managing teams responsible for the 0-1 development of GTM campaigns, strategic partnerships, consumer products, production programs and interactive platforms.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_a95acddbfb8a485184d7718d2d5212b3~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Trusted & Proven', title: 'Trusted & Proven', subtitle: 'Innovation at Scale', description: ['46x hardware GTM launches', '22x published AR mobile apps', '10x shipped VR games', '8x product innovation awards', '6x technical publications', 'Fortune 500 Clients: Ford, HP, Intel, Et al.', 'Experiential Activations: Adobe MAX, CES, GDC, SXSW Et al.'] }
+            { slug: 'my-approach', src: 'https://static.wixstatic.com/media/d1e517_376a9f9a2513447fbed09f172d350a6d~mv2.gif?auto=format&fit=crop&w=1400&q=85', alt: 'My Approach', title: 'My Approach', subtitle: 'Thoughtful by design', description: 'Inclusive prioritization. I bring people together, gather requirements, prioritize competing interests and realize the art of the possible by defining clear objectives and success metrics. Expert at harmonizing the creative, production, business and technical needs of executive leadership teams. Skilled in building and managing teams responsible for the 0-1 development of GTM campaigns, strategic partnerships, consumer products, production programs and interactive platforms.' },
+            { slug: 'trusted-and-proven', src: 'https://static.wixstatic.com/media/d1e517_a95acddbfb8a485184d7718d2d5212b3~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Trusted & Proven', title: 'Trusted & Proven', subtitle: 'Innovation at Scale', description: ['46x hardware GTM launches', '22x published AR mobile apps', '10x shipped VR games', '8x product innovation awards', '6x technical publications', 'Fortune 500 Clients: Ford, HP, Intel, Et al.', 'Experiential Activations: Adobe MAX, CES, GDC, SXSW Et al.'] }
           ]
         }
       },
@@ -2261,11 +2357,11 @@
           title: 'Public Speaking', subtitle: 'The nature of my work requires extensive cross-functional collaboration and public trust within technical and creative communities.',
           description: 'From The Khronos Group to Discovery Channel, I have publicly presented creative and technical storytelling to diverse audiences for industry events and channels.',
           images: [
-            { videoId: '4D91jT_bxkM', title: 'The Game Developers Conference', subtitle: 'The Khronos Group | 3.19.25', description: "The Khronos Group held 3D on the Web, a special event in San Francisco, CA during GDC. The gathering united the brightest minds in glTF, WebGL, WebGPU and the future of interactive 3D on the web. Chrome Browser's first-ever partnership with Crayola was highlighted to showcase the benefits of porting mobile apps developed in Unity to the web." },
-            { videoId: 'moNh4qgIM3c', title: 'Retail Demos - Behind the Hardware', subtitle: 'Google Retail Demos  | 3.12.20', description: 'Creating immersive AR experiences help sales reps convey product magic to customers. The first ever XR sales training app for Nest, powered by a live Google Assistant was showcased at the Google HQ in Mountain View, CA.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_eaa4893089bd4fd5859f68f7cebf9e3c~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Team collaborating around a workspace', title: 'Daily Planet', subtitle: 'Discovery Channel | 3.18.15', description: "AR education and gaming use cases using DAQRI's Elements 4D and Enchantium apps were demoed with Lucas Cochran, host of Discovery Channel's Daily Planet at SXSW in Austin, TX (unfortunately the full length video no longer available online)." },
-            { videoId: 'v0IasEPcrQU', start: 115, title: '4D Studio Demo', subtitle: 'AWE.tv | 6.9.14', description: "DAQRI's 4D Studio was a browser-based publishing platform for content creators, intended to be the Photoshop of AR. This 4D Studio prototype demonstrated what rapid architecture and interior design visualization could look like, using the platform." },
-            { videoId: 'FL3SBbyHSq4', title: 'AR App Demos', subtitle: 'AWE.tv | 6.4.13', description: 'Mobile AR delivers a variety of practical applications for storytelling, knowledge transfer, visualization and play. At the first ever Augmented World Expo in Santa Clara, CA these concepts were brought to life and available for all attendees to try.' }
+            { slug: 'the-game-developers-conference', videoId: '4D91jT_bxkM', title: 'The Game Developers Conference', subtitle: 'The Khronos Group | 3.19.25', description: "The Khronos Group held 3D on the Web, a special event in San Francisco, CA during GDC. The gathering united the brightest minds in glTF, WebGL, WebGPU and the future of interactive 3D on the web. Chrome Browser's first-ever partnership with Crayola was highlighted to showcase the benefits of porting mobile apps developed in Unity to the web." },
+            { slug: 'retail-demos-behind-the-hardware', videoId: 'moNh4qgIM3c', title: 'Retail Demos - Behind the Hardware', subtitle: 'Google Retail Demos  | 3.12.20', description: 'Creating immersive AR experiences help sales reps convey product magic to customers. The first ever XR sales training app for Nest, powered by a live Google Assistant was showcased at the Google HQ in Mountain View, CA.' },
+            { slug: 'daily-planet', src: 'https://static.wixstatic.com/media/d1e517_eaa4893089bd4fd5859f68f7cebf9e3c~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Team collaborating around a workspace', title: 'Daily Planet', subtitle: 'Discovery Channel | 3.18.15', description: "AR education and gaming use cases using DAQRI's Elements 4D and Enchantium apps were demoed with Lucas Cochran, host of Discovery Channel's Daily Planet at SXSW in Austin, TX (unfortunately the full length video no longer available online)." },
+            { slug: '4d-studio-demo', videoId: 'v0IasEPcrQU', start: 115, title: '4D Studio Demo', subtitle: 'AWE.tv | 6.9.14', description: "DAQRI's 4D Studio was a browser-based publishing platform for content creators, intended to be the Photoshop of AR. This 4D Studio prototype demonstrated what rapid architecture and interior design visualization could look like, using the platform." },
+            { slug: 'ar-app-demos', videoId: 'FL3SBbyHSq4', title: 'AR App Demos', subtitle: 'AWE.tv | 6.4.13', description: 'Mobile AR delivers a variety of practical applications for storytelling, knowledge transfer, visualization and play. At the first ever Augmented World Expo in Santa Clara, CA these concepts were brought to life and available for all attendees to try.' }
           ]
         }
       },
@@ -2276,10 +2372,10 @@
           title: 'Interactive Solutions', subtitle: 'Building a team culture where unconventional ideas are embraced is essential.',
           description: 'This made the 0-1 development of new AR product categories and GTM strategies at DAQRI possible. I led the production of award-winning products (Crayola) and high-profile enterprise partnerships (Intel) by managing a team of engineers, technical artists and producers and partnering with sales, marketing, legal, finance and trust & safety to align roadmap priorities and audience narratives.',
           images: [
-            { src: 'https://static.wixstatic.com/media/d1e517_82ee8e8061ba439f8942726425a8cf60~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Crayola Color Alive', title: 'AR Innovation', subtitle: 'Crayola Color Alive', embedUrl: 'https://www.ispot.tv/share/AbmP', externalUrl: 'https://ispot.tv/a/AbmP', embedMode: 'video', actionLabel: 'Watch Commercial', description: 'Led product lifecycle management for an award-winning AR mobile app. Managed a team of designers, developers and producers from concept to launch of 384 AR experiences across eight compatible books featuring coveted IP like Avengers, Barbie, Frozen, Minions and Skylanders.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_8977118d201945e0893e55e8a0baac9a~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Easy Animation Studio', title: 'Physical AI', subtitle: 'Easy Animation Studio', embedUrl: 'https://www.ispot.tv/share/AkMR', externalUrl: 'https://ispot.tv/a/AkMR', embedMode: 'video', actionLabel: 'Watch Commercial', description: 'Wrote the business case for acquiring ARToolworks and partnered with computer vision scientists to develop and commercialize proprietary pose-interpolation technology, resulting in the first rapid-stop-motion animation product.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_6143c37a9ffc42c489c58f955e2969e2~mv2.webp?auto=format&fit=crop&w=1400&q=85', alt: 'Crayola Color Magic', title: 'Desktop XR', subtitle: 'Crayola Color Magic', embedUrl: 'https://www.abc15.com/entertainment/events/sneak-peek-a-look-inside-the-crayola-experience-at-chandler-fashion-center-mall#id36', previewOnly: true, previewLinkLabel: 'Open Feature', actionLabel: 'Open Feature', description: 'Drove a strategic development partnership with HP to design an immersive desktop coloring experience for the HP Sprout form factor, featured at all Crayola Experience Centers nationwide.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_c3c721ec52a64d4ba56f09c1d8a330d6~mv2.png', alt: 'Powered by DAQRI AR', title: 'GTM Firsts', subtitle: 'Powered by DAQRI AR', videoUrl: 'https://video.wixstatic.com/video/d1e517_a7eaed4d3b034b99b9efe47d95b544a7/720p/mp4/file.mp4', embedMode: 'video', actionLabel: 'Watch Video', description: 'Directed product demos for the Smart Helmet Onboarding Center (SHOC LAB) and strategic product partnerships: Activision • Anheuser Busch • Crayola • Cadillac • Blizzard • Chevrolet • DreamWorks • Ford • Intel • LEGO • Lenovo • Matchbox Twenty • MAXIM • Pitzer College • SpaceX • Target' }
+            { slug: 'crayola-color-alive', aliases: ['ar-innovation'], src: 'https://static.wixstatic.com/media/d1e517_82ee8e8061ba439f8942726425a8cf60~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Crayola Color Alive', title: 'AR Innovation', subtitle: 'Crayola Color Alive', embedUrl: 'https://www.ispot.tv/share/AbmP', externalUrl: 'https://ispot.tv/a/AbmP', embedMode: 'video', actionLabel: 'Watch Commercial', description: 'Led product lifecycle management for an award-winning AR mobile app. Managed a team of designers, developers and producers from concept to launch of 384 AR experiences across eight compatible books featuring coveted IP like Avengers, Barbie, Frozen, Minions and Skylanders.' },
+            { slug: 'easy-animation-studio', aliases: ['physical-ai'], src: 'https://static.wixstatic.com/media/d1e517_8977118d201945e0893e55e8a0baac9a~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Easy Animation Studio', title: 'Physical AI', subtitle: 'Easy Animation Studio', embedUrl: 'https://www.ispot.tv/share/AkMR', externalUrl: 'https://ispot.tv/a/AkMR', embedMode: 'video', actionLabel: 'Watch Commercial', description: 'Wrote the business case for acquiring ARToolworks and partnered with computer vision scientists to develop and commercialize proprietary pose-interpolation technology, resulting in the first rapid-stop-motion animation product.' },
+            { slug: 'crayola-color-magic', aliases: ['desktop-xr'], src: 'https://static.wixstatic.com/media/d1e517_6143c37a9ffc42c489c58f955e2969e2~mv2.webp?auto=format&fit=crop&w=1400&q=85', alt: 'Crayola Color Magic', title: 'Desktop XR', subtitle: 'Crayola Color Magic', embedUrl: 'https://www.abc15.com/entertainment/events/sneak-peek-a-look-inside-the-crayola-experience-at-chandler-fashion-center-mall#id36', previewOnly: true, previewLinkLabel: 'Open Feature', actionLabel: 'Open Feature', description: 'Drove a strategic development partnership with HP to design an immersive desktop coloring experience for the HP Sprout form factor, featured at all Crayola Experience Centers nationwide.' },
+            { slug: 'powered-by-daqri-ar', aliases: ['gtm-firsts'], src: 'https://static.wixstatic.com/media/d1e517_c3c721ec52a64d4ba56f09c1d8a330d6~mv2.png', alt: 'Powered by DAQRI AR', title: 'GTM Firsts', subtitle: 'Powered by DAQRI AR', videoUrl: 'https://video.wixstatic.com/video/d1e517_a7eaed4d3b034b99b9efe47d95b544a7/720p/mp4/file.mp4', embedMode: 'video', actionLabel: 'Watch Video', description: 'Directed product demos for the Smart Helmet Onboarding Center (SHOC LAB) and strategic product partnerships: Activision • Anheuser Busch • Crayola • Cadillac • Blizzard • Chevrolet • DreamWorks • Ford • Intel • LEGO • Lenovo • Matchbox Twenty • MAXIM • Pitzer College • SpaceX • Target' }
           ]
         }
       },
@@ -2290,16 +2386,16 @@
           title: 'VR Experiences', subtitle: 'Translating filmmaker visions into feasible UX requirements, I led a VR platform partnership between Warner Bros. and HTC VIVE Studios.',
           description: 'I managed eight game studios to produce 10 VR games and experiences adapted from WB films, including OASIS beta. Published on Steam, Oculus Store and VIVEPORT, this singular VR environment contained a custom avatar creator, six games and a global leaderboard, promoting Steven Spielberg\'s Ready Player One.',
           images: [
-            { src: 'https://static.wixstatic.com/media/d1e517_039d8eb233c947fc9628a30a2fefcd15~mv2_d_2000_1414_s_2.jpg', alt: 'OASIS Beta key art', title: 'OASIS Beta', subtitle: 'Directive Games', embedUrl: 'https://www.youtube.com/embed/4I6Lh6LrcpA?si=L9dbjXga6fVLoHhb', externalUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', embedMode: 'video', actionLabel: 'Open Game Page', description: 'Inspired by the immersive virtual universe from the film Ready Player One. Explore, compete in and launch multiple VR experiences using custom avatars. Global leaderboards track the performance of all players earning points in the experiences. Managed scrums, sprint planning, sprint reviews, filmmaker reviews and backlog grooming.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_d779ac29da3c4b94a50ff1b6440f4e9f~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Rise of the Gunters', title: 'Rise of the Gunters', subtitle: 'Steam + VIVEPORT', embedUrl: 'https://www.youtube.com/embed/6SLEswWeNnM?si=StE6xIqrhYy-g5-I', externalUrl: 'https://store.steampowered.com/app/762150/Rise_of_the_Gunters/', embedMode: 'video', actionLabel: 'Open Game Page', description: 'Led the asset integration strategy for a fast paced, First Person Shooter in VR by using performance optimized film assets with existing game architecture developed by drifter VR, delivering a bonus VR title and without increasing budgets or extending timelines.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_6cf82609f9ba41a780d588adbcea7303~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Gauntlet', title: 'Gauntlet', subtitle: 'Directive Games', imagePosition: 'right top', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_62a130eb15164d6fa536dc8b8dee528d/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Convinced Warner Bros. to adapt a VR version of Gauntlet following their acquisition of the Midway Arcade catalogue, by highlighting how a "Dungeon Crawler" game mechanic provided a smoother and "stickier" UX compared to other titles being considered.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_9f096c8d59084ae7882460ed42e40801~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Battle for the OASIS', title: 'Battle for the OASIS', subtitle: 'Steel Wool Studios', imagePosition: 'center top', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_80f1ad98037a4be2ba913be7ad5c9603/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Worked closely with the Steel Wool Studios team to ensure visual consistency with their VR game (developed in Unity), and other Ready Player One games being developed by studios using Unreal Engine.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_e3820ced36994d159a4d0c6fa55ef0e4~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Avatar Creator', title: 'Avatar Creator', subtitle: 'Morph3D', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_eefe63d001f643ae9c26d8ecfe79bb0a/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Collaborated with Morph3D to integrate their avatar creation engine directly into Ready Player One games and virtual experiences, allowing partner studios to utilize industry-leading personalization tools and design features without the expense of building entire systems from the ground up.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_2a7b196e2a3042d1b230ff2df55a2566~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: "Aech's Garage", title: "Aech's Garage", subtitle: 'Linden Lab', embedUrl: 'https://sansar.com/worlds/sansar-studios/ready-player-one-aech-s-garage', previewOnly: true, previewLinkLabel: 'Open in Sansar', actionLabel: 'Open World Page', description: "Led IP clearance of film assets between Industrial Light & Magic and Linden Lab, by working with Warner Bros. Legal to approve the use of film assets for a VR recreation of Aech's Garage in Sansar, containing life-size vehicles and artifacts from science fiction film classics." },
-            { src: 'https://static.wixstatic.com/media/d1e517_b6880d388da945ce9e478e17b5b8c893~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: "Aech's Basement", title: "Aech's Basement", subtitle: 'Linden Lab', embedUrl: 'https://www.sansar.com/worlds/sansar-studios/ready-player-one-aech-s-basement', previewOnly: true, previewLinkLabel: 'Open in Sansar', actionLabel: 'Open World Page', description: "Led IP clearance of film assets between Industrial Light & Magic and Linden Lab, by working with Warner Bros. Legal to approve the use of film assets for a VR recreation of Aech's Basement in Sansar, containing life-size Easter Eggs from 80s pop culture." },
-            { src: 'https://static.wixstatic.com/media/d1e517_89bbb9dddfa1451db6c1ff69db218c7a~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Distracted Globe', title: 'Distracted Globe', subtitle: 'TheWaveVR', imagePosition: 'right bottom', videoUrl: 'https://video.wixstatic.com/video/d1e517_3ac7ad47e19d4396a903d8c0344795c2/1080p/mp4/file.mp4', externalUrl: 'https://www.wired.com/story/ready-player-one-vr/', embedMode: 'video', actionLabel: 'Watch Video', description: 'Partnered with TheWaveVR to develop the UX design for the zero-gravity club from the film and coordinated a DJ set with the film lead, Tye Sheridan, live from Austin, TX during SWSX.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_c20b2afaba264af985d1f9fd83cf5f9e~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Project Rampage VR', title: 'Project Rampage VR', subtitle: 'Sticky Studios', embedUrl: 'https://steamcommunity.com/app/808550', previewOnly: true, previewLinkLabel: 'Open Game Page', actionLabel: 'Open Game Page', description: 'Led the haptic and wand control strategy with Sticky Studios for the VR game adaptation of Rampage, by designing elegant and comfortable solutions for known SDOF challenges, including running and climbing.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_79f648b04099401cacbd11d8dfc3b385~mv2.jpg', alt: "Tomb Raider VR: Lara's Escape", title: "Tomb Raider VR: Lara's Escape", subtitle: 'Sticky Studios', imageFit: 'contain', embedUrl: 'https://www.warnerbros.com/games-and-apps/tomb-raider-vr-laras-escape', actionLabel: 'Open Game Page', description: 'Led the UX/UI design strategy with Sticky Studios by iterating on icons, graphics and calls-to-action, ensuring continuity and visual consistency with the Tomb Raider film.' }
+            { slug: 'oasis-beta', src: 'https://static.wixstatic.com/media/d1e517_039d8eb233c947fc9628a30a2fefcd15~mv2_d_2000_1414_s_2.jpg', alt: 'OASIS Beta key art', title: 'OASIS Beta', subtitle: 'Directive Games', embedUrl: 'https://www.youtube.com/embed/4I6Lh6LrcpA?si=L9dbjXga6fVLoHhb', externalUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', embedMode: 'video', actionLabel: 'Open Game Page', description: 'Inspired by the immersive virtual universe from the film Ready Player One. Explore, compete in and launch multiple VR experiences using custom avatars. Global leaderboards track the performance of all players earning points in the experiences. Managed scrums, sprint planning, sprint reviews, filmmaker reviews and backlog grooming.' },
+            { slug: 'rise-of-the-gunters', src: 'https://static.wixstatic.com/media/d1e517_d779ac29da3c4b94a50ff1b6440f4e9f~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Rise of the Gunters', title: 'Rise of the Gunters', subtitle: 'Steam + VIVEPORT', embedUrl: 'https://www.youtube.com/embed/6SLEswWeNnM?si=StE6xIqrhYy-g5-I', externalUrl: 'https://store.steampowered.com/app/762150/Rise_of_the_Gunters/', embedMode: 'video', actionLabel: 'Open Game Page', description: 'Led the asset integration strategy for a fast paced, First Person Shooter in VR by using performance optimized film assets with existing game architecture developed by drifter VR, delivering a bonus VR title and without increasing budgets or extending timelines.' },
+            { slug: 'gauntlet', src: 'https://static.wixstatic.com/media/d1e517_6cf82609f9ba41a780d588adbcea7303~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Gauntlet', title: 'Gauntlet', subtitle: 'Directive Games', imagePosition: 'right top', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_62a130eb15164d6fa536dc8b8dee528d/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Convinced Warner Bros. to adapt a VR version of Gauntlet following their acquisition of the Midway Arcade catalogue, by highlighting how a "Dungeon Crawler" game mechanic provided a smoother and "stickier" UX compared to other titles being considered.' },
+            { slug: 'battle-for-the-oasis', src: 'https://static.wixstatic.com/media/d1e517_9f096c8d59084ae7882460ed42e40801~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Battle for the OASIS', title: 'Battle for the OASIS', subtitle: 'Steel Wool Studios', imagePosition: 'center top', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_80f1ad98037a4be2ba913be7ad5c9603/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Worked closely with the Steel Wool Studios team to ensure visual consistency with their VR game (developed in Unity), and other Ready Player One games being developed by studios using Unreal Engine.' },
+            { slug: 'avatar-creator', src: 'https://static.wixstatic.com/media/d1e517_e3820ced36994d159a4d0c6fa55ef0e4~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Avatar Creator', title: 'Avatar Creator', subtitle: 'Morph3D', embedUrl: 'https://store.steampowered.com/app/779650/Ready_Player_One_OASIS_beta/', videoUrl: 'https://video.wixstatic.com/video/d1e517_eefe63d001f643ae9c26d8ecfe79bb0a/1080p/mp4/file.mp4', actionLabel: 'Open Game Page', description: 'Collaborated with Morph3D to integrate their avatar creation engine directly into Ready Player One games and virtual experiences, allowing partner studios to utilize industry-leading personalization tools and design features without the expense of building entire systems from the ground up.' },
+            { slug: 'aechs-garage', src: 'https://static.wixstatic.com/media/d1e517_2a7b196e2a3042d1b230ff2df55a2566~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: "Aech's Garage", title: "Aech's Garage", subtitle: 'Linden Lab', embedUrl: 'https://sansar.com/worlds/sansar-studios/ready-player-one-aech-s-garage', previewOnly: true, previewLinkLabel: 'Open in Sansar', actionLabel: 'Open World Page', description: "Led IP clearance of film assets between Industrial Light & Magic and Linden Lab, by working with Warner Bros. Legal to approve the use of film assets for a VR recreation of Aech's Garage in Sansar, containing life-size vehicles and artifacts from science fiction film classics." },
+            { slug: 'aechs-basement', src: 'https://static.wixstatic.com/media/d1e517_b6880d388da945ce9e478e17b5b8c893~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: "Aech's Basement", title: "Aech's Basement", subtitle: 'Linden Lab', embedUrl: 'https://www.sansar.com/worlds/sansar-studios/ready-player-one-aech-s-basement', previewOnly: true, previewLinkLabel: 'Open in Sansar', actionLabel: 'Open World Page', description: "Led IP clearance of film assets between Industrial Light & Magic and Linden Lab, by working with Warner Bros. Legal to approve the use of film assets for a VR recreation of Aech's Basement in Sansar, containing life-size Easter Eggs from 80s pop culture." },
+            { slug: 'distracted-globe', src: 'https://static.wixstatic.com/media/d1e517_89bbb9dddfa1451db6c1ff69db218c7a~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Distracted Globe', title: 'Distracted Globe', subtitle: 'TheWaveVR', imagePosition: 'right bottom', videoUrl: 'https://video.wixstatic.com/video/d1e517_3ac7ad47e19d4396a903d8c0344795c2/1080p/mp4/file.mp4', externalUrl: 'https://www.wired.com/story/ready-player-one-vr/', embedMode: 'video', actionLabel: 'Watch Video', description: 'Partnered with TheWaveVR to develop the UX design for the zero-gravity club from the film and coordinated a DJ set with the film lead, Tye Sheridan, live from Austin, TX during SWSX.' },
+            { slug: 'project-rampage-vr', src: 'https://static.wixstatic.com/media/d1e517_c20b2afaba264af985d1f9fd83cf5f9e~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Project Rampage VR', title: 'Project Rampage VR', subtitle: 'Sticky Studios', embedUrl: 'https://steamcommunity.com/app/808550', previewOnly: true, previewLinkLabel: 'Open Game Page', actionLabel: 'Open Game Page', description: 'Led the haptic and wand control strategy with Sticky Studios for the VR game adaptation of Rampage, by designing elegant and comfortable solutions for known SDOF challenges, including running and climbing.' },
+            { slug: 'tomb-raider-vr-laras-escape', src: 'https://static.wixstatic.com/media/d1e517_79f648b04099401cacbd11d8dfc3b385~mv2.jpg', alt: "Tomb Raider VR: Lara's Escape", title: "Tomb Raider VR: Lara's Escape", subtitle: 'Sticky Studios', imageFit: 'contain', embedUrl: 'https://www.warnerbros.com/games-and-apps/tomb-raider-vr-laras-escape', actionLabel: 'Open Game Page', description: 'Led the UX/UI design strategy with Sticky Studios by iterating on icons, graphics and calls-to-action, ensuring continuity and visual consistency with the Tomb Raider film.' }
           ]
         }
       },
@@ -2310,12 +2406,12 @@
           title: 'Case Studies & PR', subtitle: 'My commitment to empowering creator communities includes technical writing, research and ethical initiatives.',
           description: 'I have translated solution architecture into replicable development and design frameworks; adopted as global industry standards and promoted by F100s and startups alike.',
           images: [
-            { src: 'https://static.wixstatic.com/media/d1e517_7ed6e1c2ba7e450b983a5b90f2fb47e8~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'WebGL case study', title: 'Google and Red Games Co. Use WebGL to Bring Crayola Create & Play to the Web', subtitle: 'The Khronos Group Blog', embedUrl: 'https://khr.io/1lv', previewOnly: true, actionLabel: 'Read Article', description: "Defined, negotiated and executed Chrome Browser's first commercial partnership with Crayola. By migrating Unity mobile apps (developed by  Co.) to WebGL, a 380% increase in user acquisition and a 75% improvement in load time was achieved." },
-            { src: 'https://static.wixstatic.com/media/d1e517_edd301f5f1f34ead94bedc038f79dad5~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'WebGL case study', title: 'How Google Transformed Product Education with glTF Models', subtitle: 'The Khronos Group Blog', embedUrl: 'https://www.khronos.org/blog/how-google-store-transformed-product-education-with-gltf-3d-models', previewOnly: true, actionLabel: 'Read Article', description: "Established the first low-poly 3D core asset pipeline for Google's hardware marketing org. and business case to develop a new Tone Mapper developed by Google Engineering, which improved open standards for 3D realsim across the web and adopted by the glTF ecosystem." },
-            { src: 'https://static.wixstatic.com/media/d1e517_77c81e8a36314fb8a39c6b95ef9a14e9~mv2.webp?auto=format&fit=crop&w=1400&q=85', alt: 'Adobe partnership', title: 'A New Chrome Partnership to Support Underrepresented Creatives', subtitle: 'Google Blog', embedUrl: 'https://blog.google/products-and-platforms/products/chrome/chrome-adobe-adcolor-subscription/', actionLabel: 'Read Article', description: "Led Chrome Browser's first three-way partnership with Adobe and AdColor. To inspire storytellers during industry layoffs, 1,000 impacted creatives were gifted one year of Adobe web subscriptions. This sponsorship was announced with notable graphic artist, Temi Coker at Adobe MAX." },
-            { src: 'https://static.wixstatic.com/media/d1e517_7d024330df3b442db157eb682b5ba0b4~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Google Store case study', title: 'Interactive 3D on the Web with Google Hardware: Next-gen Product Education Experiences', subtitle: 'Web.dev', embedUrl: 'https://web.dev/case-studies/3d-on-the-web', previewOnly: true, actionLabel: 'Read Case Study', description: "Established the first low-poly 3D core asset pipeline for Google's hardware marketing org. and RACI management for designing UX frameworks for 3D & AR product, voice-AI and cross-product demos. Google Store was able to produce content 4x faster and 50% the cost of legacy digital assets." },
-            { src: 'https://static.wixstatic.com/media/d1e517_5e6b04b2a84340638c631d778acbd045~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Retail demos', title: 'Automatically Deploying Connected and Centrally-managed Retail Demo Devices', subtitle: 'Technical Disclosure Commons', embedUrl: 'https://www.tdcommons.org/dpubs_series/3518/', previewOnly: true, actionLabel: 'Read Publication', description: 'Partnered with Product, Engineering and Retail Demo teams to invent new methods for automatically deploying connected and centrally-managed demo devices in retail. These methods overcome the costs associated with demo analytics, content updates and "heartbeat" alerts in physical retail.' },
-            { src: 'https://static.wixstatic.com/media/d1e517_2b0355737024428c9edd390655f26a24~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'AR ethics', title: 'Augmented Reality Law, Privacy and Ethics', subtitle: 'Syngress Publishing', embedUrl: 'https://www.sciencedirect.com/book/monograph/9780128002087/augmented-reality-law-privacy-and-ethics', previewOnly: true, actionLabel: 'View Book', description: 'The first published book to examine the social, legal and ethical issues surrounding AR. Written by Brian D. Wassom, an attorney and futurist known for emerging forms of digital communication. "Mindlight" developed by DAQRI is featured as an accessibility application.' }
+            { slug: 'crayola-create-and-play-webgl', src: 'https://static.wixstatic.com/media/d1e517_7ed6e1c2ba7e450b983a5b90f2fb47e8~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'WebGL case study', title: 'Google and Red Games Co. Use WebGL to Bring Crayola Create & Play to the Web', subtitle: 'The Khronos Group Blog', embedUrl: 'https://khr.io/1lv', previewOnly: true, actionLabel: 'Read Article', description: "Defined, negotiated and executed Chrome Browser's first commercial partnership with Crayola. By migrating Unity mobile apps (developed by  Co.) to WebGL, a 380% increase in user acquisition and a 75% improvement in load time was achieved." },
+            { slug: 'google-store-gltf-models', src: 'https://static.wixstatic.com/media/d1e517_edd301f5f1f34ead94bedc038f79dad5~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'WebGL case study', title: 'How Google Transformed Product Education with glTF Models', subtitle: 'The Khronos Group Blog', embedUrl: 'https://www.khronos.org/blog/how-google-store-transformed-product-education-with-gltf-3d-models', previewOnly: true, actionLabel: 'Read Article', description: "Established the first low-poly 3D core asset pipeline for Google's hardware marketing org. and business case to develop a new Tone Mapper developed by Google Engineering, which improved open standards for 3D realsim across the web and adopted by the glTF ecosystem." },
+            { slug: 'chrome-adobe-adcolor-partnership', src: 'https://static.wixstatic.com/media/d1e517_77c81e8a36314fb8a39c6b95ef9a14e9~mv2.webp?auto=format&fit=crop&w=1400&q=85', alt: 'Adobe partnership', title: 'A New Chrome Partnership to Support Underrepresented Creatives', subtitle: 'Google Blog', embedUrl: 'https://blog.google/products-and-platforms/products/chrome/chrome-adobe-adcolor-subscription/', actionLabel: 'Read Article', description: "Led Chrome Browser's first three-way partnership with Adobe and AdColor. To inspire storytellers during industry layoffs, 1,000 impacted creatives were gifted one year of Adobe web subscriptions. This sponsorship was announced with notable graphic artist, Temi Coker at Adobe MAX." },
+            { slug: 'interactive-3d-on-the-web-google-hardware', src: 'https://static.wixstatic.com/media/d1e517_7d024330df3b442db157eb682b5ba0b4~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'Google Store case study', title: 'Interactive 3D on the Web with Google Hardware: Next-gen Product Education Experiences', subtitle: 'Web.dev', embedUrl: 'https://web.dev/case-studies/3d-on-the-web', previewOnly: true, actionLabel: 'Read Case Study', description: "Established the first low-poly 3D core asset pipeline for Google's hardware marketing org. and RACI management for designing UX frameworks for 3D & AR product, voice-AI and cross-product demos. Google Store was able to produce content 4x faster and 50% the cost of legacy digital assets." },
+            { slug: 'connected-retail-demo-devices', src: 'https://static.wixstatic.com/media/d1e517_5e6b04b2a84340638c631d778acbd045~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'Retail demos', title: 'Automatically Deploying Connected and Centrally-managed Retail Demo Devices', subtitle: 'Technical Disclosure Commons', embedUrl: 'https://www.tdcommons.org/dpubs_series/3518/', previewOnly: true, actionLabel: 'Read Publication', description: 'Partnered with Product, Engineering and Retail Demo teams to invent new methods for automatically deploying connected and centrally-managed demo devices in retail. These methods overcome the costs associated with demo analytics, content updates and "heartbeat" alerts in physical retail.' },
+            { slug: 'augmented-reality-law-privacy-and-ethics', src: 'https://static.wixstatic.com/media/d1e517_2b0355737024428c9edd390655f26a24~mv2.png?auto=format&fit=crop&w=1400&q=85', alt: 'AR ethics', title: 'Augmented Reality Law, Privacy and Ethics', subtitle: 'Syngress Publishing', embedUrl: 'https://www.sciencedirect.com/book/monograph/9780128002087/augmented-reality-law-privacy-and-ethics', previewOnly: true, actionLabel: 'View Book', description: 'The first published book to examine the social, legal and ethical issues surrounding AR. Written by Brian D. Wassom, an attorney and futurist known for emerging forms of digital communication. "Mindlight" developed by DAQRI is featured as an accessibility application.' }
           ]
         }
       },
@@ -2330,8 +2426,8 @@
           ],
           description: '',
           images: [
-            { src: 'https://static.wixstatic.com/media/d1e517_4dce23019e8a41e7ac234a057deb18a3~mv2.gif?auto=format&fit=crop&w=1400&q=85', alt: 'To the future', title: 'Collaborate Anywhere', subtitle: "Let's jam on the interweb", description: "Where we're going, we don't need roads!" },
-            { src: 'https://static.wixstatic.com/media/d1e517_8c1d8d45dd13477daa1e0532aa60c18c~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'SF Ferry Building', title: 'Visitors and Locals', subtitle: 'Coffee chats welcome', description: 'Located in the beautiful SF Bay Area.' }
+            { slug: 'collaborate-anywhere', src: 'https://static.wixstatic.com/media/d1e517_4dce23019e8a41e7ac234a057deb18a3~mv2.gif?auto=format&fit=crop&w=1400&q=85', alt: 'To the future', title: 'Collaborate Anywhere', subtitle: "Let's jam on the interweb", description: "Where we're going, we don't need roads!" },
+            { slug: 'visitors-and-locals', src: 'https://static.wixstatic.com/media/d1e517_8c1d8d45dd13477daa1e0532aa60c18c~mv2.jpg?auto=format&fit=crop&w=1400&q=85', alt: 'SF Ferry Building', title: 'Visitors and Locals', subtitle: 'Coffee chats welcome', description: 'Located in the beautiful SF Bay Area.' }
           ]
         }
       }
@@ -2339,6 +2435,314 @@
 
     const HERO_ATMOSPHERE = [0x05070e, 0x160d2e, 0x11366b];
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const BASE_TITLE = 'Aron Halil | Creative Technologist';
+    const CANONICAL_ORIGIN = 'https://aronhalil.com';
+
+    // =========================================================================
+    // DIRECT NAVIGATION ROUTER & UNIFIED GA4 CLICK/JOURNEY ANALYTICS BRIDGE
+    // =========================================================================
+    function slugifySegment(value) {
+      return String(value || '')
+        .toLowerCase()
+        .normalize('NFKD')
+        .replace(/['’]/g, '')
+        .replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function extractYouTubeId(urlStr) {
+      if (!urlStr) return '';
+      try {
+        const u = new URL(urlStr);
+        if (u.hostname.includes('youtube.com')) {
+          const embedMatch = u.pathname.match(/^\/embed\/([a-zA-Z0-9_-]{6,})/);
+          if (embedMatch) return embedMatch[1];
+          return u.searchParams.get('v') || '';
+        }
+        if (u.hostname === 'youtu.be') {
+          return u.pathname.replace(/^\/+/, '').split('/')[0] || '';
+        }
+      } catch (_) {}
+      return '';
+    }
+
+    function getChapterPath(item) {
+      return item ? `/${item.slug}` : '/';
+    }
+
+    function getModulePath(item, entry) {
+      if (!item) return '/';
+      if (!entry) return `/${item.slug}`;
+      return `/${item.slug}/${entry.slug || slugifySegment(entry.title)}`;
+    }
+
+    function getModuleDisplayTitle(item, entry) {
+      if (!entry) return item ? item.label : BASE_TITLE;
+      return item && item.slug === 'products' ? `${entry.subtitle} — ${entry.title}` : entry.title;
+    }
+
+    function parseRoute(pathname) {
+      const cleaned = String(pathname || '/').replace(/\/+$/, '') || '/';
+      const parts = cleaned.split('/').filter(Boolean).map((p) => decodeURIComponent(p).toLowerCase());
+      if (parts.length === 0) {
+        return { type: 'home', path: '/', chapterIdx: -1, itemIdx: -1 };
+      }
+      const chapterIdx = MENU_ITEMS.findIndex((m) => m.slug === parts[0]);
+      if (chapterIdx === -1) {
+        return { type: 'home', path: '/', chapterIdx: -1, itemIdx: -1, unknownPath: cleaned };
+      }
+      const chapter = MENU_ITEMS[chapterIdx];
+      if (parts.length === 1) {
+        return { type: 'chapter', path: getChapterPath(chapter), chapterIdx, itemIdx: -1 };
+      }
+      const targetSeg = parts[1];
+      const itemIdx = chapter.content.images.findIndex((entry) => {
+        if (entry.slug === targetSeg) return true;
+        if (Array.isArray(entry.aliases) && entry.aliases.includes(targetSeg)) return true;
+        return slugifySegment(entry.title) === targetSeg || slugifySegment(entry.subtitle) === targetSeg;
+      });
+      if (itemIdx === -1) {
+        return { type: 'chapter', path: getChapterPath(chapter), chapterIdx, itemIdx: -1 };
+      }
+      const entry = chapter.content.images[itemIdx];
+      return {
+        type: 'item',
+        path: getModulePath(chapter, entry),
+        chapterIdx,
+        itemIdx
+      };
+    }
+
+    const siteAnalytics = window.__siteAnalytics || (() => {
+      const state = {
+        sender: null,
+        queue: [],
+        history: [],
+        navStep: 0,
+        currentPath: window.location.pathname || '/',
+        previousPath: '(direct)',
+        currentSection: 'atrium',
+        currentModule: ''
+      };
+
+      const LONG_VALUE_KEYS = new Set(['page_location', 'page_title', 'page_referrer', 'destination', 'shared_url']);
+
+      function sanitizeParams(rawParams = {}) {
+        const clean = {};
+        for (const [k, v] of Object.entries(rawParams)) {
+          if (v === undefined || v === null || v === '') continue;
+          const key = String(k).slice(0, 40);
+          if (typeof v === 'number' || typeof v === 'boolean') {
+            clean[key] = v;
+          } else {
+            const limit = LONG_VALUE_KEYS.has(key) ? 300 : 100;
+            clean[key] = String(v).trim().slice(0, limit);
+          }
+        }
+        return clean;
+      }
+
+      const api = {
+        state,
+        history: state.history,
+        attach(senderFn) {
+          state.sender = senderFn;
+          while (state.queue.length > 0) {
+            const item = state.queue.shift();
+            try {
+              state.sender(item.name, item.params);
+            } catch (_) {}
+          }
+        },
+        track(eventName, rawParams = {}) {
+          const name = String(eventName || 'ui_click').slice(0, 40);
+          const params = sanitizeParams({
+            nav_step: ++state.navStep,
+            page_path: state.currentPath,
+            previous_path: state.previousPath,
+            section_slug: state.currentSection,
+            module_slug: state.currentModule,
+            device_layout: window.innerWidth < 768 ? 'mobile' : 'desktop',
+            ...rawParams
+          });
+          state.history.push({ name, params, ts: Date.now() });
+          if (state.history.length > 250) state.history.shift();
+          if (state.sender) {
+            try {
+              state.sender(name, params);
+            } catch (_) {}
+          } else {
+            state.queue.push({ name, params });
+          }
+        },
+        trackPageView({ path, title, sectionSlug = 'atrium', moduleSlug = '', source = 'navigation', force = false }) {
+          const nextPath = path || '/';
+          if (!force && nextPath === state.currentPath && state.history.some((e) => e.name === 'page_view')) {
+            return;
+          }
+          if (state.history.some((e) => e.name === 'page_view')) {
+            state.previousPath = state.currentPath;
+          }
+          state.currentPath = nextPath;
+          state.currentSection = sectionSlug || 'atrium';
+          state.currentModule = moduleSlug || '';
+          const locationHref = `${window.location.origin}${nextPath}`;
+          api.track('page_view', {
+            page_path: nextPath,
+            page_title: title || document.title,
+            page_location: locationHref,
+            section_slug: state.currentSection,
+            module_slug: state.currentModule,
+            nav_source: source
+          });
+        }
+      };
+
+      window.__siteAnalytics = api;
+      if (typeof window.__siteAnalyticsSender === 'function') {
+        api.attach(window.__siteAnalyticsSender);
+      }
+      return api;
+    })();
+
+    const trackEvent = (name, params) => siteAnalytics.track(name, params);
+    const trackPageView = (opts) => siteAnalytics.trackPageView(opts);
+
+    function updateDocumentMeta(path, title) {
+      const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+      const fullTitle = title || BASE_TITLE;
+      const canonicalHref = normalizedPath === '/' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${normalizedPath}`;
+      document.title = fullTitle;
+      const canonicalLink = document.querySelector('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.setAttribute('href', canonicalHref);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', fullTitle);
+      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      if (twitterTitle) twitterTitle.setAttribute('content', fullTitle);
+    }
+
+    function syncBrowserRoute(path, title, { replace = false, skipHistory = false, sectionSlug = 'atrium', moduleSlug = '', source = 'navigation', forcePageView = false } = {}) {
+      const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+      updateDocumentMeta(normalizedPath, title);
+      if (!skipHistory && window.location.protocol.startsWith('http')) {
+        const current = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (replace) {
+          if (current !== normalizedPath || window.location.search) {
+            history.replaceState({ path: normalizedPath }, '', normalizedPath);
+          }
+        } else if (current !== normalizedPath) {
+          history.pushState({ path: normalizedPath }, '', normalizedPath);
+        }
+      }
+      trackPageView({
+        path: normalizedPath,
+        title,
+        sectionSlug,
+        moduleSlug,
+        source,
+        force: forcePageView
+      });
+    }
+
+    async function copyShareLink(path, buttonEl, meta = {}) {
+      const origin = window.location.protocol.startsWith('http') ? window.location.origin : CANONICAL_ORIGIN;
+      const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+      const shareUrl = `${origin}${normalizedPath}`;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (_) {}
+      }
+
+      sfx.chime(680, 0.08, 0.03);
+      trackEvent('share_link_click', {
+        shared_path: normalizedPath,
+        shared_url: shareUrl,
+        copy_succeeded: copied,
+        ...meta
+      });
+
+      if (buttonEl) {
+        const labelEl = buttonEl.querySelector('.copy-link-label') || buttonEl;
+        const originalText = labelEl.dataset.originalText || labelEl.textContent;
+        labelEl.dataset.originalText = originalText;
+        buttonEl.classList.add('copied');
+        labelEl.textContent = copied ? 'Copied ✓' : 'Link Ready';
+        clearTimeout(buttonEl._copyResetTimer);
+        buttonEl._copyResetTimer = setTimeout(() => {
+          buttonEl.classList.remove('copied');
+          labelEl.textContent = originalText;
+        }, 1800);
+      }
+    }
+
+    // Track YouTube iframe playback state changes (play / pause / complete) via postMessage API
+    const trackedYouTubeFrames = new Map();
+    function registerYouTubePlayerTracking(iframe, meta) {
+      trackedYouTubeFrames.set(iframe.contentWindow || iframe, { iframe, meta, started: false, completed: false });
+      iframe.addEventListener('load', () => {
+        try {
+          const win = iframe.contentWindow;
+          if (!win) return;
+          trackedYouTubeFrames.set(win, { iframe, meta, started: false, completed: false });
+          win.postMessage(JSON.stringify({ event: 'listening' }), '*');
+          win.postMessage(JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }), '*');
+        } catch (_) {}
+      });
+    }
+
+    window.addEventListener('message', (event) => {
+      if (!event.origin || !event.origin.includes('youtube.com')) return;
+      let payload = event.data;
+      if (typeof payload === 'string') {
+        try {
+          payload = JSON.parse(payload);
+        } catch (_) {
+          return;
+        }
+      }
+      if (!payload || typeof payload !== 'object') return;
+      const stateVal = payload.event === 'onStateChange'
+        ? payload.info
+        : (payload.event === 'infoDelivery' && payload.info && typeof payload.info.playerState === 'number'
+          ? payload.info.playerState
+          : null);
+      if (stateVal === null) return;
+      const record = trackedYouTubeFrames.get(event.source);
+      if (!record || !document.contains(record.iframe)) return;
+
+      if (stateVal === 1) {
+        if (!record.started) {
+          record.started = true;
+          trackEvent('video_start', { ...record.meta, video_provider: 'youtube', trigger: 'player_state' });
+        } else {
+          trackEvent('video_play', { ...record.meta, video_provider: 'youtube' });
+        }
+      } else if (stateVal === 2 && record.started) {
+        trackEvent('video_pause', { ...record.meta, video_provider: 'youtube' });
+      } else if (stateVal === 0 && !record.completed) {
+        record.completed = true;
+        trackEvent('video_complete', { ...record.meta, video_provider: 'youtube' });
+      }
+    });
 
     // =========================================================================
     // OPTIONAL SPATIAL WEB AUDIO ENGINE (Zero external audio files)
@@ -2450,6 +2854,7 @@
     const showcaseIntro = document.getElementById('showcase-intro');
     const showcaseGrid = document.getElementById('showcase-grid');
     const showcasePortalNav = document.getElementById('showcase-portal-nav');
+    const showcaseCopyLink = document.getElementById('showcase-copy-link');
     const showcaseClose = document.getElementById('showcase-close');
     const showcaseReadFill = document.getElementById('showcase-read-fill');
     const embedOverlay = document.getElementById('embed-overlay');
@@ -2457,13 +2862,14 @@
     const embedBackLabel = document.getElementById('embed-back-label');
     const embedEyebrow = document.getElementById('embed-eyebrow');
     const embedTitle = document.getElementById('embed-title');
+    const embedCopyLink = document.getElementById('embed-copy-link');
     const embedExternal = document.getElementById('embed-external');
     const embedClose = document.getElementById('embed-close');
     const embedStage = document.getElementById('embed-stage');
     const embedLoader = document.getElementById('embed-loader');
     const embedMount = document.getElementById('embed-mount');
 
-    function buildSubtitleNodes(item) {
+    function buildSubtitleNodes(item, contextSource = 'chapter_panel') {
       const nodes = [];
       const subtitleLinks = item.content.subtitleLinks;
       if (subtitleLinks) {
@@ -2475,6 +2881,8 @@
           const link = document.createElement('a');
           link.href = subtitleLink.href;
           link.textContent = subtitleLink.text;
+          link.dataset.analyticsId = `subtitle_link_${item.slug}_${slugifySegment(subtitleLink.text)}`;
+          link.dataset.analyticsSource = contextSource;
           if (!subtitleLink.href.startsWith('mailto:')) {
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
@@ -2499,10 +2907,13 @@
     const chapterBeatFills = [];
 
     function createRailDot(chapterIdx, label) {
+      const targetItem = chapterIdx >= 0 ? MENU_ITEMS[chapterIdx] : null;
+      const targetSlug = targetItem ? targetItem.slug : 'atrium';
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rail-dot-btn';
       btn.setAttribute('aria-label', `Jump to ${label}`);
+      btn.dataset.analyticsId = `waypoint_${targetSlug}`;
       const tip = document.createElement('span');
       tip.className = 'rail-tooltip';
       tip.textContent = label;
@@ -2510,7 +2921,14 @@
       pip.className = 'rail-pip';
       btn.append(tip, pip);
       btn.addEventListener('click', () => {
-        if (menuOpen) setMenuOpen(false);
+        trackEvent('nav_click', {
+          ui_element: 'waypoint_rail',
+          button_id: `waypoint_${targetSlug}`,
+          button_label: label,
+          target_section: targetSlug,
+          target_path: getChapterPath(targetItem)
+        });
+        if (menuOpen) setMenuOpen(false, { source: 'waypoint_rail', silent: true });
         scrollToChapter(chapterIdx);
       });
       waypointRail.appendChild(btn);
@@ -2525,9 +2943,17 @@
       navBtn.className = 'pill-nav-item';
       navBtn.textContent = item.label;
       navBtn.dataset.index = String(idx);
+      navBtn.dataset.analyticsId = `pill_nav_${item.slug}`;
       navBtn.addEventListener('click', () => {
         sfx.chime(480 + idx * 45, 0.08, 0.03);
-        if (menuOpen) setMenuOpen(false);
+        trackEvent('nav_click', {
+          ui_element: 'pill_nav',
+          button_id: `pill_nav_${item.slug}`,
+          button_label: item.label,
+          target_section: item.slug,
+          target_path: getChapterPath(item)
+        });
+        if (menuOpen) setMenuOpen(false, { source: 'pill_nav', silent: true });
         scrollToChapter(idx);
       });
       pillNavLinks.appendChild(navBtn);
@@ -2564,7 +2990,7 @@
 
       const thesis = document.createElement('p');
       thesis.className = 'chapter-thesis';
-      thesis.append(...buildSubtitleNodes(item));
+      thesis.append(...buildSubtitleNodes(item, 'chapter_panel'));
 
       const previewList = document.createElement('div');
       previewList.className = 'chapter-preview-list';
@@ -2574,6 +3000,7 @@
         const chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'preview-chip';
+        chip.dataset.analyticsId = `preview_chip_${item.slug}_${entry.slug}`;
         const badge = document.createElement('span');
         badge.className = 'preview-chip-type';
         badge.textContent = (entry.videoId || entry.embedMode === 'video') ? '▶' : (entry.embedUrl ? '↗' : '◆');
@@ -2584,15 +3011,35 @@
           exhibitPulseTimers[idx] = 1.0;
           sfx.chime(560 + i * 35, 0.05, 0.02);
         });
-        chip.addEventListener('click', () => triggerPortalDive(idx, i));
+        chip.addEventListener('click', () => {
+          trackEvent('nav_click', {
+            ui_element: 'chapter_preview_chip',
+            button_id: `preview_chip_${item.slug}_${entry.slug}`,
+            button_label: entry.title,
+            target_section: item.slug,
+            target_module: entry.slug,
+            target_path: getModulePath(item, entry)
+          });
+          triggerPortalDive(idx, i, { source: 'chapter_preview_chip' });
+        });
         previewList.appendChild(chip);
       }
       if (item.content.images.length > maxChips) {
         const more = document.createElement('button');
         more.type = 'button';
         more.className = 'preview-chip';
+        more.dataset.analyticsId = `preview_more_${item.slug}`;
         more.textContent = `+${item.content.images.length - maxChips} more`;
-        more.addEventListener('click', () => triggerPortalDive(idx));
+        more.addEventListener('click', () => {
+          trackEvent('nav_click', {
+            ui_element: 'chapter_preview_more',
+            button_id: `preview_more_${item.slug}`,
+            button_label: more.textContent,
+            target_section: item.slug,
+            target_path: getChapterPath(item)
+          });
+          triggerPortalDive(idx, -1, { source: 'chapter_preview_more' });
+        });
         previewList.appendChild(more);
       }
 
@@ -2601,8 +3048,18 @@
       const openBtn = document.createElement('button');
       openBtn.type = 'button';
       openBtn.className = 'chapter-open-btn';
+      openBtn.dataset.analyticsId = `open_dossier_${item.slug}`;
       openBtn.textContent = `Open ${item.label} Dossier ↗`;
-      openBtn.addEventListener('click', () => triggerPortalDive(idx));
+      openBtn.addEventListener('click', () => {
+        trackEvent('nav_click', {
+          ui_element: 'chapter_open_btn',
+          button_id: `open_dossier_${item.slug}`,
+          button_label: openBtn.textContent,
+          target_section: item.slug,
+          target_path: getChapterPath(item)
+        });
+        triggerPortalDive(idx, -1, { source: 'chapter_open_btn' });
+      });
       const countNote = document.createElement('span');
       countNote.className = 'chapter-count-note';
       const itemCount = item.content.images.length;
@@ -3400,6 +3857,9 @@
     let lastEmbedTriggerEl = null;
     let embedLoadTimer = null;
     let activeShowcaseIndex = -1;
+    let activeShowcasePath = '/';
+    let activeEmbedChapter = null;
+    let activeEmbedEntry = null;
     let activeChapterIndex = -1;
     let hoveredMenuIndex = -1;
     let hoveredExhibitIndex = -1;
@@ -3491,16 +3951,17 @@
       }
     }
 
-    function scrollToChapter(chapterIdx) {
+    function scrollToChapter(chapterIdx, instant = false) {
+      const behavior = (instant || reducedMotion) ? 'auto' : 'smooth';
       if (chapterIdx < 0) {
-        window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        window.scrollTo({ top: 0, behavior });
         return;
       }
       const targetEl = chapterSections[chapterIdx];
       if (!targetEl) return;
       // Land cleanly in the middle of the sticky chapter showcase window
       const top = targetEl.getBoundingClientRect().top + window.scrollY + Math.min(120, window.innerHeight * 0.14);
-      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      window.scrollTo({ top, behavior });
     }
 
     // Piecewise-linear mapping from DOM scrollY to exact 3D camera Z waypoints
@@ -3597,7 +4058,8 @@
     // =========================================================================
     // 3D SPATIAL DECK MENU & PORTAL WARP DIVE
     // =========================================================================
-    function setMenuOpen(open) {
+    function setMenuOpen(open, { source = 'ui', silent = false } = {}) {
+      const wasOpen = menuOpen;
       menuOpen = open;
       hamburgerBtn.classList.toggle('open', menuOpen);
       hamburgerBtn.setAttribute('aria-expanded', String(menuOpen));
@@ -3613,6 +4075,13 @@
       hintBar.textContent = menuOpen
         ? 'Select a 3D portal card to warp • Press Esc or M to close'
         : 'Tap robot to interact • Drag to orbit • Scroll to fly corridor';
+
+      if (!silent && wasOpen !== menuOpen) {
+        trackEvent('toggle_3d_deck', {
+          trigger_id: source,
+          deck_state: menuOpen ? 'open' : 'close'
+        });
+      }
 
       if (menuOpen) {
         selectedCardIndex = -1;
@@ -3634,7 +4103,7 @@
       }
     }
 
-    function triggerPortalDive(chapterIdx, focusCardIdx = -1) {
+    function triggerPortalDive(chapterIdx, focusCardIdx = -1, { source = 'portal_dive' } = {}) {
       const item = MENU_ITEMS[chapterIdx];
       if (!item) return;
 
@@ -3652,9 +4121,9 @@
       const delay = reducedMotion ? 20 : menuOpen ? 340 : 210;
       setTimeout(() => {
         warpFlash.classList.remove('active');
-        if (menuOpen) setMenuOpen(false);
+        if (menuOpen) setMenuOpen(false, { source: 'portal_dive', silent: true });
         scrollToChapter(chapterIdx);
-        openShowcase(chapterIdx, focusCardIdx);
+        openShowcase(chapterIdx, focusCardIdx, { source });
       }, delay);
     }
 
@@ -3696,10 +4165,19 @@
       showcaseTitle.replaceChildren(...titleContent);
     }
 
-    function createYouTubeIframe(image) {
+    function createYouTubeIframe(image, overrideVideoId = null, sourceUrl = null) {
       const iframe = document.createElement('iframe');
       iframe.className = 'showcase-video';
-      const videoUrl = new URL(`https://www.youtube.com/embed/${encodeURIComponent(image.videoId)}`);
+      const ytId = overrideVideoId || image.videoId || extractYouTubeId(sourceUrl || image.embedUrl);
+      const videoUrl = new URL(`https://www.youtube.com/embed/${encodeURIComponent(ytId)}`);
+      if (sourceUrl) {
+        try {
+          const parsed = new URL(sourceUrl);
+          parsed.searchParams.forEach((val, key) => {
+            if (!videoUrl.searchParams.has(key)) videoUrl.searchParams.set(key, val);
+          });
+        } catch (_) {}
+      }
       videoUrl.searchParams.set('autoplay', '1');
       if (Number.isInteger(image.start) && image.start > 0) {
         videoUrl.searchParams.set('start', String(image.start));
@@ -3711,7 +4189,7 @@
       }
       iframe.src = videoUrl.href;
       iframe.title = image.title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.allowFullscreen = true;
       return iframe;
@@ -3719,10 +4197,19 @@
 
     let cardRevealObserver = null;
 
-    function openShowcase(chapterIdx, focusCardIdx = -1) {
+    function openShowcase(chapterIdx, focusCardIdx = -1, options = {}) {
       const item = MENU_ITEMS[chapterIdx];
       if (!item) return;
-      if (embedOpen) closeEmbed(false);
+      const {
+        skipHistory = false,
+        replace = false,
+        source = 'dossier_open',
+        targetPath = null,
+        suppressPageView = false,
+        forcePageView = false
+      } = options;
+
+      if (embedOpen) closeEmbed(false, { skipHistory: true, silent: true });
 
       activeShowcaseIndex = chapterIdx;
       showcaseOpen = true;
@@ -3732,9 +4219,37 @@
       document.documentElement.style.setProperty('--accent-rgb', item.rgb);
       _cAccent.set(item.hex);
 
+      const focusEntry = focusCardIdx >= 0 ? item.content.images[focusCardIdx] : null;
+      const routePath = targetPath || getChapterPath(item);
+      activeShowcasePath = routePath;
+      const pageTitle = targetPath && focusEntry
+        ? `${getModuleDisplayTitle(item, focusEntry)} — ${item.label} | Aron Halil`
+        : `${item.label} — ${item.content.title} | Aron Halil`;
+
+      trackEvent('open_chapter_dossier', {
+        chapter_id: item.id,
+        chapter_slug: item.slug,
+        chapter_label: item.label,
+        label: item.label,
+        focus_module: focusEntry ? focusEntry.slug : '',
+        nav_source: source,
+        target_path: routePath
+      });
+
+      if (!suppressPageView) {
+        syncBrowserRoute(routePath, pageTitle, {
+          skipHistory,
+          replace,
+          sectionSlug: item.slug,
+          moduleSlug: targetPath && focusEntry ? focusEntry.slug : '',
+          source,
+          forcePageView
+        });
+      }
+
       showcaseEyebrow.textContent = `${item.id} / ${item.label}`;
       renderKineticTitle(item.content.title);
-      showcaseIntro.replaceChildren(...buildSubtitleNodes(item));
+      showcaseIntro.replaceChildren(...buildSubtitleNodes(item, 'showcase_header'));
       showcaseGrid.replaceChildren();
 
       // Zero-orphan grid choreography based on item count
@@ -3761,8 +4276,13 @@
       const createdCards = [];
 
       item.content.images.forEach((image, index) => {
+        const modulePath = getModulePath(item, image);
+        const displayTitle = getModuleDisplayTitle(item, image);
         const card = document.createElement('article');
         card.className = 'showcase-card';
+        card.dataset.chapterSlug = item.slug;
+        card.dataset.moduleSlug = image.slug;
+        card.dataset.analyticsId = `module_card_${item.slug}_${image.slug}`;
         card.style.transitionDelay = `${Math.min(index * 50, 260)}ms`;
 
         if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
@@ -3788,6 +4308,7 @@
           const facade = document.createElement('button');
           facade.type = 'button';
           facade.className = 'video-facade';
+          facade.dataset.analyticsId = `video_play_${item.slug}_${image.slug}`;
           facade.setAttribute('aria-label', `Play video: ${image.title}`);
 
           const thumb = document.createElement('img');
@@ -3806,7 +4327,46 @@
           facade.append(thumb, reticle);
           facade.addEventListener('click', () => {
             sfx.chime(600, 0.08, 0.03);
-            mediaWrap.replaceChildren(createYouTubeIframe(image));
+            const videoMeta = {
+              chapter_slug: item.slug,
+              chapter_label: item.label,
+              module_slug: image.slug,
+              module_title: displayTitle,
+              video_title: image.title,
+              video_id: image.videoId,
+              video_provider: 'youtube',
+              source: 'showcase_card'
+            };
+            trackEvent('module_click', {
+              chapter_slug: item.slug,
+              chapter_label: item.label,
+              module_slug: image.slug,
+              module_title: displayTitle,
+              module_subtitle: image.subtitle,
+              content_type: 'inline_youtube_video',
+              action_label: 'Play Video',
+              target_path: modulePath
+            });
+            trackEvent('select_content', {
+              content_type: 'inline_youtube_video',
+              item_id: `${item.slug}/${image.slug}`,
+              chapter_slug: item.slug,
+              module_slug: image.slug,
+              module_title: displayTitle
+            });
+            trackEvent('video_play_click', videoMeta);
+            trackEvent('video_start', { ...videoMeta, trigger: 'facade_click' });
+
+            activeShowcasePath = modulePath;
+            syncBrowserRoute(modulePath, `${displayTitle} — ${item.label} | Aron Halil`, {
+              sectionSlug: item.slug,
+              moduleSlug: image.slug,
+              source: 'inline_video_click'
+            });
+
+            const iframe = createYouTubeIframe(image);
+            registerYouTubePlayerTracking(iframe, videoMeta);
+            mediaWrap.replaceChildren(iframe);
           });
           mediaWrap.appendChild(facade);
         } else {
@@ -3840,6 +4400,9 @@
           appendTextElement(copy, 'p', 'showcase-card-description', image.description);
         }
 
+        const actionsRow = document.createElement('div');
+        actionsRow.className = 'showcase-card-actions';
+
         if (image.embedUrl || image.videoUrl) {
           card.classList.add('is-clickable');
           card.tabIndex = 0;
@@ -3856,22 +4419,65 @@
           actionIcon.setAttribute('aria-hidden', 'true');
           actionIcon.textContent = image.embedMode === 'video' || image.videoUrl ? '▶' : '↗';
           actionBadge.append(actionText, actionIcon);
-          copy.appendChild(actionBadge);
+          actionsRow.appendChild(actionBadge);
 
-          const activateEmbed = () => openEmbed(item, image, card);
+          const contentType = image.embedMode === 'video' || image.videoUrl
+            ? 'video_embed'
+            : (image.previewOnly ? 'preview_embed' : 'iframe_embed');
+
+          const activateEmbed = (triggerMethod = 'click') => {
+            trackEvent('module_click', {
+              chapter_slug: item.slug,
+              chapter_label: item.label,
+              module_slug: image.slug,
+              module_title: displayTitle,
+              module_subtitle: image.subtitle,
+              action_label: image.actionLabel || 'Explore',
+              content_type: contentType,
+              trigger_method: triggerMethod,
+              target_path: modulePath
+            });
+            trackEvent('select_content', {
+              content_type: contentType,
+              item_id: `${item.slug}/${image.slug}`,
+              chapter_slug: item.slug,
+              module_slug: image.slug,
+              module_title: displayTitle
+            });
+            openEmbed(item, image, card, { source: 'showcase_card_click' });
+          };
           card.addEventListener('click', (ev) => {
             if (ev.target.closest('a, button')) return;
             const sel = window.getSelection ? window.getSelection().toString().trim() : '';
             if (sel) return;
-            activateEmbed();
+            activateEmbed('click');
           });
           card.addEventListener('keydown', (ev) => {
             if (ev.key === 'Enter' || ev.key === ' ') {
               ev.preventDefault();
-              activateEmbed();
+              activateEmbed('keyboard');
             }
           });
         }
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'showcase-card-share-btn';
+        shareBtn.dataset.analyticsId = `copy_link_${item.slug}_${image.slug}`;
+        shareBtn.setAttribute('aria-label', `Copy direct link to ${displayTitle}`);
+        shareBtn.innerHTML = `<span aria-hidden="true">🔗</span><span class="copy-link-label">Copy Link</span>`;
+        shareBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          copyShareLink(modulePath, shareBtn, {
+            chapter_slug: item.slug,
+            chapter_label: item.label,
+            module_slug: image.slug,
+            module_title: displayTitle,
+            source: 'showcase_card'
+          });
+        });
+        actionsRow.appendChild(shareBtn);
+        copy.appendChild(actionsRow);
 
         card.appendChild(copy);
         showcaseGrid.appendChild(card);
@@ -3886,27 +4492,47 @@
       const prevBtn = document.createElement('button');
       prevBtn.type = 'button';
       prevBtn.className = 'portal-jump-btn prev';
+      prevBtn.dataset.analyticsId = `dossier_prev_${MENU_ITEMS[prevIdx].slug}`;
       prevBtn.innerHTML = `
         <span class="portal-jump-dir">← Previous Chapter</span>
         <span class="portal-jump-label">${MENU_ITEMS[prevIdx].id} · ${MENU_ITEMS[prevIdx].label}</span>
       `;
       prevBtn.addEventListener('click', () => {
         sfx.warp();
+        trackEvent('nav_click', {
+          ui_element: 'dossier_chapter_switcher',
+          button_id: `dossier_prev_${MENU_ITEMS[prevIdx].slug}`,
+          button_label: `Previous Chapter: ${MENU_ITEMS[prevIdx].label}`,
+          direction: 'prev',
+          from_section: item.slug,
+          target_section: MENU_ITEMS[prevIdx].slug,
+          target_path: getChapterPath(MENU_ITEMS[prevIdx])
+        });
         scrollToChapter(prevIdx);
-        openShowcase(prevIdx);
+        openShowcase(prevIdx, -1, { source: 'dossier_prev_btn' });
       });
 
       const nextBtn = document.createElement('button');
       nextBtn.type = 'button';
       nextBtn.className = 'portal-jump-btn next';
+      nextBtn.dataset.analyticsId = `dossier_next_${MENU_ITEMS[nextIdx].slug}`;
       nextBtn.innerHTML = `
         <span class="portal-jump-dir">Next Chapter →</span>
         <span class="portal-jump-label">${MENU_ITEMS[nextIdx].id} · ${MENU_ITEMS[nextIdx].label}</span>
       `;
       nextBtn.addEventListener('click', () => {
         sfx.warp();
+        trackEvent('nav_click', {
+          ui_element: 'dossier_chapter_switcher',
+          button_id: `dossier_next_${MENU_ITEMS[nextIdx].slug}`,
+          button_label: `Next Chapter: ${MENU_ITEMS[nextIdx].label}`,
+          direction: 'next',
+          from_section: item.slug,
+          target_section: MENU_ITEMS[nextIdx].slug,
+          target_path: getChapterPath(MENU_ITEMS[nextIdx])
+        });
         scrollToChapter(nextIdx);
-        openShowcase(nextIdx);
+        openShowcase(nextIdx, -1, { source: 'dossier_next_btn' });
       });
 
       showcasePortalNav.append(prevBtn, nextBtn);
@@ -3925,24 +4551,50 @@
       }
     }
 
-    function closeShowcase() {
-      if (embedOpen) closeEmbed(false);
+    function closeShowcase(options = {}) {
+      const { skipHistory = false, closeMethod = 'button', silent = false } = options;
+      const closingItem = activeShowcaseIndex >= 0 ? MENU_ITEMS[activeShowcaseIndex] : null;
+      if (embedOpen) closeEmbed(false, { skipHistory: true, silent: true });
+      if (!silent && showcaseOpen && closingItem) {
+        trackEvent('close_chapter_dossier', {
+          chapter_slug: closingItem.slug,
+          chapter_label: closingItem.label,
+          close_method: closeMethod
+        });
+      }
       showcaseOpen = false;
       activeShowcaseIndex = -1;
+      activeShowcasePath = '/';
       showcaseOverlay.classList.remove('open');
       showcaseOverlay.setAttribute('aria-hidden', 'true');
       document.body.classList.toggle('overlay-locked', menuOpen);
       showcaseGrid.querySelectorAll('iframe').forEach((f) => f.remove());
+      if (!skipHistory) {
+        syncBrowserRoute('/', BASE_TITLE, {
+          sectionSlug: 'atrium',
+          moduleSlug: '',
+          source: `close_dossier_${closeMethod}`
+        });
+      }
       hamburgerBtn.focus({ preventScroll: true });
     }
 
-    function openEmbed(item, entry, triggerEl) {
+    function openEmbed(item, entry, triggerEl, options = {}) {
       if (!entry || (!entry.embedUrl && !entry.videoUrl)) return;
+      const {
+        skipHistory = false,
+        replace = false,
+        source = 'showcase_card_click',
+        forcePageView = false
+      } = options;
 
       embedOpen = true;
+      activeEmbedChapter = item;
+      activeEmbedEntry = entry;
       lastEmbedTriggerEl = triggerEl || document.activeElement;
       sfx.chime(620, 0.09, 0.035);
 
+      const modulePath = getModulePath(item, entry);
       const externalHref = entry.externalUrl || entry.embedUrl || entry.videoUrl;
       let hostname = '';
       try {
@@ -3951,9 +4603,17 @@
         hostname = '';
       }
 
-      const displayTitle = item.slug === 'products'
-        ? `${entry.subtitle} — ${entry.title}`
-        : entry.title;
+      const displayTitle = getModuleDisplayTitle(item, entry);
+      const pageTitle = `${displayTitle} — ${item.label} | Aron Halil`;
+
+      syncBrowserRoute(modulePath, pageTitle, {
+        skipHistory,
+        replace,
+        sectionSlug: item.slug,
+        moduleSlug: entry.slug,
+        source,
+        forcePageView
+      });
 
       embedBackLabel.textContent = `Back to ${item.label}`;
       embedBack.setAttribute('aria-label', `Return to ${item.label} Dossier`);
@@ -3970,7 +4630,8 @@
       }
 
       const isVideo = entry.embedMode === 'video' || Boolean(entry.videoUrl);
-      embedStage.classList.toggle('is-video', isVideo);
+      const ytId = !entry.previewOnly && !entry.videoUrl ? extractYouTubeId(entry.embedUrl) : '';
+      embedStage.classList.toggle('is-video', isVideo || Boolean(ytId));
 
       const hideLoader = () => {
         embedLoader.classList.add('hidden');
@@ -4005,6 +4666,40 @@
         video.playsInline = true;
         video.preload = 'metadata';
         video.poster = entry.src;
+        video.dataset.analyticsId = `embed_video_html5_${item.slug}_${entry.slug}`;
+
+        const videoMeta = {
+          chapter_slug: item.slug,
+          chapter_label: item.label,
+          module_slug: entry.slug,
+          module_title: displayTitle,
+          video_title: displayTitle,
+          video_provider: 'html5_mp4',
+          source: 'embed_overlay'
+        };
+        let hasStarted = false;
+        let hasCompleted = false;
+        video.addEventListener('play', () => {
+          if (!hasStarted) {
+            hasStarted = true;
+            trackEvent('video_play_click', videoMeta);
+            trackEvent('video_start', { ...videoMeta, trigger: 'html5_play' });
+          } else {
+            trackEvent('video_play', videoMeta);
+          }
+        });
+        video.addEventListener('pause', () => {
+          if (hasStarted && !video.ended) {
+            trackEvent('video_pause', { ...videoMeta, current_time_sec: Math.round(video.currentTime || 0) });
+          }
+        });
+        video.addEventListener('ended', () => {
+          if (!hasCompleted) {
+            hasCompleted = true;
+            trackEvent('video_complete', { ...videoMeta, duration_sec: Math.round(video.duration || 0) });
+          }
+        });
+
         video.addEventListener('loadeddata', hideLoader, { once: true });
         video.addEventListener('error', showMediaError, { once: true });
 
@@ -4014,6 +4709,58 @@
         embedMount.replaceChildren(shell);
         embedLoadTimer = setTimeout(hideLoader, 4500);
         video.src = entry.videoUrl;
+      } else if (ytId) {
+        // Interactive YouTube facade: tracks explicit video click before launching autoplaying YouTube embed
+        const shell = document.createElement('div');
+        shell.className = 'embed-video-shell';
+        const ratio = document.createElement('div');
+        ratio.className = 'embed-video-ratio';
+
+        const facade = document.createElement('button');
+        facade.type = 'button';
+        facade.className = 'video-facade';
+        facade.dataset.analyticsId = `embed_video_play_${item.slug}_${entry.slug}`;
+        facade.setAttribute('aria-label', `Play ${displayTitle} video`);
+
+        const thumb = document.createElement('img');
+        thumb.src = entry.src || `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
+        thumb.alt = entry.alt || displayTitle;
+        thumb.addEventListener('load', hideLoader, { once: true });
+        thumb.addEventListener('error', hideLoader, { once: true });
+
+        const reticle = document.createElement('span');
+        reticle.className = 'video-play-reticle';
+        reticle.innerHTML = `
+          <span class="video-play-ring"><span class="video-play-triangle"></span></span>
+          <span class="video-facade-badge">Play Video · ${displayTitle}</span>
+        `;
+        facade.append(thumb, reticle);
+
+        facade.addEventListener('click', () => {
+          sfx.chime(600, 0.08, 0.03);
+          const videoMeta = {
+            chapter_slug: item.slug,
+            chapter_label: item.label,
+            module_slug: entry.slug,
+            module_title: displayTitle,
+            video_title: displayTitle,
+            video_id: ytId,
+            video_provider: 'youtube',
+            source: 'embed_overlay'
+          };
+          trackEvent('video_play_click', videoMeta);
+          trackEvent('video_start', { ...videoMeta, trigger: 'facade_click' });
+
+          const iframe = createYouTubeIframe(entry, ytId, entry.embedUrl);
+          iframe.setAttribute('scrolling', 'no');
+          registerYouTubePlayerTracking(iframe, videoMeta);
+          ratio.replaceChildren(iframe);
+        });
+
+        ratio.appendChild(facade);
+        shell.appendChild(ratio);
+        embedMount.replaceChildren(shell);
+        embedLoadTimer = setTimeout(hideLoader, 2500);
       } else {
         const iframe = document.createElement('iframe');
         iframe.src = entry.embedUrl;
@@ -4021,7 +4768,15 @@
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
-        iframe.addEventListener('load', hideLoader, { once: true });
+        iframe.addEventListener('load', () => {
+          hideLoader();
+          trackEvent('embed_viewer_loaded', {
+            chapter_slug: item.slug,
+            module_slug: entry.slug,
+            module_title: displayTitle,
+            embed_host: hostname
+          });
+        }, { once: true });
         embedLoadTimer = setTimeout(hideLoader, 4500);
 
         if (isVideo) {
@@ -4045,9 +4800,25 @@
       embedBack.focus({ preventScroll: true });
     }
 
-    function closeEmbed(restoreFocus = true) {
+    function closeEmbed(restoreFocus = true, options = {}) {
       if (!embedOpen) return;
+      const { skipHistory = false, silent = false, closeMethod = 'button' } = options;
+      const closingChapter = activeEmbedChapter;
+      const closingEntry = activeEmbedEntry;
+
+      if (!silent && closingChapter && closingEntry) {
+        trackEvent('close_embed_viewer', {
+          chapter_slug: closingChapter.slug,
+          chapter_label: closingChapter.label,
+          module_slug: closingEntry.slug,
+          module_title: getModuleDisplayTitle(closingChapter, closingEntry),
+          close_method: closeMethod
+        });
+      }
+
       embedOpen = false;
+      activeEmbedChapter = null;
+      activeEmbedEntry = null;
       if (embedLoadTimer) {
         clearTimeout(embedLoadTimer);
         embedLoadTimer = null;
@@ -4059,6 +4830,24 @@
       embedStage.classList.remove('is-video');
       embedLoader.classList.remove('hidden');
       document.body.classList.toggle('overlay-locked', menuOpen || showcaseOpen);
+
+      if (!skipHistory) {
+        if (showcaseOpen && activeShowcaseIndex >= 0) {
+          const item = MENU_ITEMS[activeShowcaseIndex];
+          activeShowcasePath = getChapterPath(item);
+          syncBrowserRoute(activeShowcasePath, `${item.label} — ${item.content.title} | Aron Halil`, {
+            sectionSlug: item.slug,
+            moduleSlug: '',
+            source: `close_embed_${closeMethod}`
+          });
+        } else {
+          syncBrowserRoute('/', BASE_TITLE, {
+            sectionSlug: 'atrium',
+            moduleSlug: '',
+            source: `close_embed_${closeMethod}`
+          });
+        }
+      }
 
       if (restoreFocus && lastEmbedTriggerEl && typeof lastEmbedTriggerEl.focus === 'function' && document.contains(lastEmbedTriggerEl)) {
         lastEmbedTriggerEl.focus({ preventScroll: true });
@@ -4075,50 +4864,142 @@
     // =========================================================================
     // UI EVENT LISTENERS & POINTER / DRAG / KEYBOARD INTERACTION
     // =========================================================================
-    hamburgerBtn.addEventListener('click', () => setMenuOpen(!menuOpen));
-    document.getElementById('hero-open-deck').addEventListener('click', () => setMenuOpen(true));
-    document.getElementById('hero-start-journey').addEventListener('click', () => scrollToChapter(0));
+    hamburgerBtn.addEventListener('click', () => setMenuOpen(!menuOpen, { source: 'hamburger_btn' }));
+    document.getElementById('hero-open-deck').addEventListener('click', () => setMenuOpen(true, { source: 'hero_open_deck' }));
+    document.getElementById('hero-start-journey').addEventListener('click', () => {
+      trackEvent('nav_click', {
+        ui_element: 'hero_cta',
+        button_id: 'hero_enter_corridor',
+        button_label: 'Enter Corridor',
+        target_section: MENU_ITEMS[0].slug,
+        target_path: getChapterPath(MENU_ITEMS[0])
+      });
+      scrollToChapter(0);
+    });
     document.getElementById('outro-return-top').addEventListener('click', () => {
       sfx.warp();
+      trackEvent('nav_click', {
+        ui_element: 'outro_cta',
+        button_id: 'outro_return_top',
+        button_label: 'Warp to Atrium',
+        target_section: 'atrium',
+        target_path: '/'
+      });
       scrollToChapter(-1);
     });
     navBrandBtn.addEventListener('click', () => {
-      if (menuOpen) setMenuOpen(false);
+      trackEvent('nav_click', {
+        ui_element: 'nav_brand',
+        button_id: 'nav_brand',
+        button_label: 'Aron Halil',
+        target_section: 'atrium',
+        target_path: '/'
+      });
+      if (menuOpen) setMenuOpen(false, { source: 'nav_brand', silent: true });
+      if (showcaseOpen) closeShowcase({ closeMethod: 'nav_brand' });
       scrollToChapter(-1);
     });
     soundToggle.addEventListener('click', () => {
       const on = sfx.toggle();
       soundToggle.setAttribute('aria-pressed', String(on));
       soundLabel.textContent = on ? 'SFX On' : 'SFX Off';
+      trackEvent('ui_control_click', {
+        control_id: 'sound_toggle',
+        button_label: on ? 'SFX On' : 'SFX Off',
+        state: on ? 'on' : 'off'
+      });
     });
 
-    showcaseClose.addEventListener('click', closeShowcase);
+    showcaseCopyLink.addEventListener('click', () => {
+      const item = activeShowcaseIndex >= 0 ? MENU_ITEMS[activeShowcaseIndex] : null;
+      const pathToCopy = activeShowcasePath || getChapterPath(item);
+      copyShareLink(pathToCopy, showcaseCopyLink, {
+        chapter_slug: item ? item.slug : 'atrium',
+        chapter_label: item ? item.label : 'Atrium',
+        source: 'showcase_header'
+      });
+    });
+    showcaseClose.addEventListener('click', () => closeShowcase({ closeMethod: 'button' }));
     showcaseOverlay.addEventListener('click', (e) => {
-      if (e.target === showcaseOverlay) closeShowcase();
+      if (e.target === showcaseOverlay) closeShowcase({ closeMethod: 'backdrop' });
     });
 
-    embedBack.addEventListener('click', () => closeEmbed(true));
-    embedClose.addEventListener('click', () => closeEmbed(true));
+    embedCopyLink.addEventListener('click', () => {
+      const pathToCopy = activeEmbedChapter && activeEmbedEntry
+        ? getModulePath(activeEmbedChapter, activeEmbedEntry)
+        : (activeShowcasePath || window.location.pathname);
+      copyShareLink(pathToCopy, embedCopyLink, {
+        chapter_slug: activeEmbedChapter ? activeEmbedChapter.slug : '',
+        chapter_label: activeEmbedChapter ? activeEmbedChapter.label : '',
+        module_slug: activeEmbedEntry ? activeEmbedEntry.slug : '',
+        module_title: activeEmbedEntry ? getModuleDisplayTitle(activeEmbedChapter, activeEmbedEntry) : '',
+        source: 'embed_topbar'
+      });
+    });
+    embedBack.addEventListener('click', () => closeEmbed(true, { closeMethod: 'back_button' }));
+    embedClose.addEventListener('click', () => closeEmbed(true, { closeMethod: 'close_button' }));
     embedStage.addEventListener('click', (e) => {
-      if (e.target === embedStage) closeEmbed(true);
+      if (e.target === embedStage) closeEmbed(true, { closeMethod: 'backdrop' });
+    });
+
+    // Track all outbound and mailto link clicks with rich page/module context
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (!href || href === '#') return;
+      const isExternal = link.target === '_blank' || href.startsWith('mailto:') || href.startsWith('http');
+      if (!isExternal) return;
+      trackEvent('outbound_click', {
+        link_id: link.dataset.analyticsId || link.id || 'external_link',
+        link_label: (link.textContent || '').trim(),
+        destination: href,
+        source: link.id === 'embed-external' ? 'embed_topbar' : (link.dataset.analyticsSource || 'page_link'),
+        chapter_slug: activeEmbedChapter ? activeEmbedChapter.slug : (activeShowcaseIndex >= 0 ? MENU_ITEMS[activeShowcaseIndex].slug : ''),
+        module_slug: activeEmbedEntry ? activeEmbedEntry.slug : '',
+        module_title: activeEmbedEntry ? getModuleDisplayTitle(activeEmbedChapter, activeEmbedEntry) : ''
+      });
     });
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (embedOpen) closeEmbed(true);
-        else if (showcaseOpen) closeShowcase();
-        else if (menuOpen) setMenuOpen(false);
+        if (embedOpen) closeEmbed(true, { closeMethod: 'escape' });
+        else if (showcaseOpen) closeShowcase({ closeMethod: 'escape' });
+        else if (menuOpen) setMenuOpen(false, { source: 'keyboard_escape' });
       } else if (embedOpen) {
         return;
       } else if ((e.key === 'm' || e.key === 'M') && !showcaseOpen) {
-        setMenuOpen(!menuOpen);
+        setMenuOpen(!menuOpen, { source: 'keyboard_m' });
       } else if (showcaseOpen && e.key === 'ArrowRight') {
-        openShowcase((activeShowcaseIndex + 1) % MENU_ITEMS.length);
+        const nextIdx = (activeShowcaseIndex + 1) % MENU_ITEMS.length;
+        trackEvent('nav_click', {
+          ui_element: 'keyboard_arrow',
+          button_id: `key_arrow_right_${MENU_ITEMS[nextIdx].slug}`,
+          direction: 'next',
+          target_section: MENU_ITEMS[nextIdx].slug,
+          target_path: getChapterPath(MENU_ITEMS[nextIdx])
+        });
+        openShowcase(nextIdx, -1, { source: 'keyboard_arrow_right' });
       } else if (showcaseOpen && e.key === 'ArrowLeft') {
-        openShowcase((activeShowcaseIndex - 1 + MENU_ITEMS.length) % MENU_ITEMS.length);
+        const prevIdx = (activeShowcaseIndex - 1 + MENU_ITEMS.length) % MENU_ITEMS.length;
+        trackEvent('nav_click', {
+          ui_element: 'keyboard_arrow',
+          button_id: `key_arrow_left_${MENU_ITEMS[prevIdx].slug}`,
+          direction: 'prev',
+          target_section: MENU_ITEMS[prevIdx].slug,
+          target_path: getChapterPath(MENU_ITEMS[prevIdx])
+        });
+        openShowcase(prevIdx, -1, { source: 'keyboard_arrow_left' });
       } else if (!showcaseOpen && e.key >= '0' && e.key <= '6') {
         const idx = Number(e.key) - 1;
-        if (menuOpen) setMenuOpen(false);
+        const targetItem = idx >= 0 ? MENU_ITEMS[idx] : null;
+        trackEvent('nav_click', {
+          ui_element: 'keyboard_shortcut',
+          button_id: `key_${e.key}`,
+          target_section: targetItem ? targetItem.slug : 'atrium',
+          target_path: getChapterPath(targetItem)
+        });
+        if (menuOpen) setMenuOpen(false, { source: 'keyboard_shortcut', silent: true });
         scrollToChapter(idx);
       }
     });
@@ -4130,6 +5011,11 @@
       robotActionTime = 0;
       triggerSonarPulse(robotRoot.position.x, robotRoot.position.z, _cAccent.getHex());
       sfx.robotChirp();
+      trackEvent('canvas_3d_click', {
+        target_type: 'robot',
+        robot_action: robotAction,
+        interaction_count: robotInteractionCount
+      });
     }
 
     function updatePointerCoords(clientX, clientY) {
@@ -4189,7 +5075,17 @@
         const hits = raycaster.intersectObjects(menuCardMeshes, false);
         if (hits.length > 0) {
           const idx = hits[0].object.userData.menuIndex;
-          if (idx !== undefined) triggerPortalDive(idx);
+          if (idx !== undefined && MENU_ITEMS[idx]) {
+            const item = MENU_ITEMS[idx];
+            trackEvent('nav_click', {
+              ui_element: '3d_deck_card',
+              button_id: `deck_card_${item.slug}`,
+              button_label: item.label,
+              target_section: item.slug,
+              target_path: getChapterPath(item)
+            });
+            triggerPortalDive(idx, -1, { source: '3d_deck_card' });
+          }
         }
         return;
       }
@@ -4203,8 +5099,16 @@
       const exhibitHits = raycaster.intersectObjects(exhibitHitMeshes, false);
       if (exhibitHits.length > 0) {
         const idx = exhibitHits[0].object.userData.exhibitIndex;
-        if (idx !== undefined && chapterExhibits[idx].root.scale.x > 0.35) {
-          triggerPortalDive(idx);
+        if (idx !== undefined && MENU_ITEMS[idx] && chapterExhibits[idx].root.scale.x > 0.35) {
+          const item = MENU_ITEMS[idx];
+          trackEvent('nav_click', {
+            ui_element: '3d_exhibit',
+            button_id: `exhibit_${item.slug}`,
+            button_label: item.label,
+            target_section: item.slug,
+            target_path: getChapterPath(item)
+          });
+          triggerPortalDive(idx, -1, { source: '3d_exhibit' });
         }
       }
     });
@@ -4247,10 +5151,84 @@
     });
 
     // =========================================================================
+    // DIRECT URL ROUTE APPLICATION & BROWSER HISTORY (BACK / FORWARD) SYNC
+    // =========================================================================
+    function applyRouteFromLocation({ isInitialLoad = false } = {}) {
+      const rawPath = window.location.pathname || '/';
+      const route = parseRoute(rawPath);
+      const currentClean = rawPath.replace(/\/+$/, '') || '/';
+      const needsNormalize = currentClean !== route.path;
+      const source = isInitialLoad ? 'direct_url' : 'browser_history';
+
+      if (menuOpen) setMenuOpen(false, { source, silent: true });
+
+      if (route.type === 'home') {
+        if (embedOpen) closeEmbed(false, { skipHistory: true, silent: true });
+        if (showcaseOpen) closeShowcase({ skipHistory: true, silent: true });
+        if (!isInitialLoad) scrollToChapter(-1, true);
+        syncBrowserRoute('/', BASE_TITLE, {
+          skipHistory: !needsNormalize,
+          replace: needsNormalize,
+          sectionSlug: 'atrium',
+          moduleSlug: '',
+          source: route.unknownPath ? 'unknown_path_fallback' : source,
+          forcePageView: isInitialLoad
+        });
+        return;
+      }
+
+      const chapter = MENU_ITEMS[route.chapterIdx];
+      scrollToChapter(route.chapterIdx, true);
+      applyChapterTheme(route.chapterIdx);
+      computeScrollMetrics();
+
+      if (route.type === 'chapter') {
+        if (embedOpen) closeEmbed(false, { skipHistory: true, silent: true });
+        openShowcase(route.chapterIdx, -1, {
+          skipHistory: !needsNormalize,
+          replace: needsNormalize,
+          source,
+          forcePageView: isInitialLoad
+        });
+        return;
+      }
+
+      if (route.type === 'item') {
+        const entry = chapter.content.images[route.itemIdx];
+        if (entry && (entry.embedUrl || entry.videoUrl)) {
+          openShowcase(route.chapterIdx, route.itemIdx, {
+            skipHistory: true,
+            suppressPageView: true,
+            source
+          });
+          openEmbed(chapter, entry, null, {
+            skipHistory: !needsNormalize,
+            replace: needsNormalize,
+            source,
+            forcePageView: isInitialLoad
+          });
+        } else {
+          openShowcase(route.chapterIdx, route.itemIdx, {
+            skipHistory: !needsNormalize,
+            replace: needsNormalize,
+            targetPath: route.path,
+            source,
+            forcePageView: isInitialLoad
+          });
+        }
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      applyRouteFromLocation({ isInitialLoad: false });
+    });
+
+    // =========================================================================
     // MAIN 60FPS ANIMATION LOOP (Zero per-frame GC allocations)
     // =========================================================================
     const clock = new THREE.Clock();
     computeScrollMetrics();
+    applyRouteFromLocation({ isInitialLoad: true });
 
     function animate() {
       if (isPageHidden) return;
@@ -4693,30 +5671,26 @@
         const app = initializeApp(firebaseConfig);
 
         if (firebaseConfig.measurementId) {
-          const { getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js');
+          const { initializeAnalytics, getAnalytics, isSupported, logEvent } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js');
           if (await isSupported()) {
-            const analytics = getAnalytics(app);
-            logEvent(analytics, 'page_view', {
-              page_title: document.title,
-              page_location: window.location.href,
-              page_path: window.location.pathname
-            });
+            let analytics;
+            try {
+              analytics = typeof initializeAnalytics === 'function'
+                ? initializeAnalytics(app, { config: { send_page_view: false } })
+                : getAnalytics(app);
+            } catch (_) {
+              analytics = getAnalytics(app);
+            }
 
-            document.addEventListener('click', (event) => {
-              const target = event.target.closest('button, a');
-              if (!target) return;
-              if (target.id === 'hamburger-btn' || target.id === 'hero-open-deck') {
-                logEvent(analytics, 'toggle_3d_deck', { trigger_id: target.id });
-              } else if (target.classList.contains('chapter-open-btn')) {
-                logEvent(analytics, 'open_chapter_dossier', {
-                  label: (target.textContent || '').trim().slice(0, 64)
-                });
-              } else if (target.matches('a[href^="mailto:"], a[target="_blank"]')) {
-                logEvent(analytics, 'outbound_click', {
-                  destination: target.getAttribute('href') || ''
-                });
-              }
-            });
+            const sendToGa4 = (eventName, params) => {
+              logEvent(analytics, eventName, params);
+            };
+
+            if (window.__siteAnalytics && typeof window.__siteAnalytics.attach === 'function') {
+              window.__siteAnalytics.attach(sendToGa4);
+            } else {
+              window.__siteAnalyticsSender = sendToGa4;
+            }
           }
         }
       } catch (_) {
